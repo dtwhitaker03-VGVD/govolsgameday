@@ -16,6 +16,7 @@ export interface LiveGame {
   away_team: string;
   kickoff_time: string;
   status: string;
+  venue?: string | null;
   updated_at?: string;
   home_score: number;
   away_score: number;
