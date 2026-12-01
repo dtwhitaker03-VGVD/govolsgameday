@@ -2,6 +2,10 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { supabase } from '../../lib/supabase';
 import { UpcomingGameCard } from '../game/UpcomingGameCard';
 import { LiveGameStatsPanel, type LiveGame } from '../game/LiveGameStatsPanel';
+import { BasketballUpcomingCard } from '../game/BasketballUpcomingCard';
+import { BasketballScoreboard } from '../game/BasketballScoreboard';
+
+const isBasketball = (g: LiveGame) => g.sport === 'basketball' || g.sport === 'womens_basketball';
 
 // Calendar-day difference in America/New_York, not raw elapsed hours — a
 // Saturday night game should still count as "recent" through all of the
@@ -27,46 +31,68 @@ function daysAgoInET(dateStr: string): number {
 // system_health issue, not something to keep showing as "current" forever.
 const KICKOFF_PASSED_GRACE_MS = 4 * 60 * 60 * 1000;
 
+const etDay = (iso: string) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date(iso));
+
 /**
- * Picks the game the banner should show: live first, else a game that
- * finished today or yesterday (ET) — so a Saturday final score keeps
- * showing through all of Sunday, not just the day of the game — else the
- * soonest upcoming game.
+ * When men's and women's basketball both play on the same ET day, the
+ * banner shows the men's game (David's rule), whichever tips first.
+ */
+function preferMensSameDay(pick: LiveGame, games: LiveGame[]): LiveGame {
+  if (pick.sport !== 'womens_basketball') return pick;
+  const day = etDay(pick.kickoff_time);
+  return games.find((g) => g.sport === 'basketball' && etDay(g.kickoff_time) === day) ?? pick;
+}
+
+/**
+ * Picks the game the banner should show, across football, men's and women's
+ * basketball: a live game first, else a game that just finished (football
+ * keeps its final through the next ET day, so a Saturday score shows all of
+ * Sunday; basketball plays often, so its final only holds the rest of that
+ * day), else the soonest upcoming game of any sport.
  *
  * "Finished recently" has to come BEFORE "upcoming": a future game sits in
- * the DB as 'pregame' from the moment game-sync creates its row (days or
- * weeks ahead of kickoff), so its kickoff_time is always ">= now" and it
- * would otherwise permanently outrank a game that just finished — the
- * "through all of Sunday" guarantee was never actually reachable with the
- * reverse order, since next week's opponent is always "upcoming" the
- * instant this week's game ends.
+ * the DB as 'pregame' from the moment its row is created (days or weeks
+ * ahead), so its kickoff_time is always ">= now" and it would otherwise
+ * permanently outrank a game that just finished.
  */
 function pickBannerGame(games: LiveGame[]): LiveGame | null {
-  const live = games.find((g) => g.status === 'live');
-  if (live) return live;
+  const pick = (() => {
+    const live = games.find((g) => g.status === 'live');
+    if (live) return live;
 
-  const now = Date.now();
+    const now = Date.now();
 
-  const finishedRecently = games
-    .filter((g) => ['final', 'calculated'].includes(g.status) && daysAgoInET(g.kickoff_time) <= 1)
-    .sort((a, b) => new Date(b.kickoff_time).getTime() - new Date(a.kickoff_time).getTime())[0];
-  if (finishedRecently) return finishedRecently;
+    const finishedRecently = games
+      .filter((g) => {
+        if (!['final', 'calculated'].includes(g.status)) return false;
+        const holdDays = g.sport === 'basketball' || g.sport === 'womens_basketball' ? 0 : 1;
+        return daysAgoInET(g.kickoff_time) <= holdDays;
+      })
+      .sort((a, b) => new Date(b.kickoff_time).getTime() - new Date(a.kickoff_time).getTime())[0];
 
-  const upcoming = games
-    .filter((g) => {
-      if (g.status !== 'pregame') return false;
-      const kickoffMs = new Date(g.kickoff_time).getTime();
-      return kickoffMs >= now || now - kickoffMs <= KICKOFF_PASSED_GRACE_MS;
-    })
-    .sort((a, b) => new Date(a.kickoff_time).getTime() - new Date(b.kickoff_time).getTime())[0];
-  return upcoming ?? null;
+    const upcoming = games
+      .filter((g) => {
+        if (g.status !== 'pregame') return false;
+        const kickoffMs = new Date(g.kickoff_time).getTime();
+        return kickoffMs >= now || now - kickoffMs <= KICKOFF_PASSED_GRACE_MS;
+      })
+      .sort((a, b) => new Date(a.kickoff_time).getTime() - new Date(b.kickoff_time).getTime())[0];
+
+    // A held-over final (e.g. Saturday's football score on Sunday) gives way
+    // to another sport's game that is on today.
+    if (finishedRecently && !(upcoming && etDay(upcoming.kickoff_time) === etDay(new Date().toISOString()))) {
+      return finishedRecently;
+    }
+    return upcoming;
+  })();
+  return pick ? preferMensSameDay(pick, games) : null;
 }
 
 /**
  * Site-wide two-column row that sits above the header on every page.
  * Left: hero banner image. Right: Upcoming Game Card (pre-kickoff) or
- * Live Game Stats Panel (from kickoff onward). Always shows Tennessee
- * Football regardless of which page the user is on.
+ * live panel (from kickoff onward) for whichever Tennessee game is next
+ * across football, men's and women's basketball, on every page.
  *
  * The card swap fires at the exact scheduled kickoff_time — not based
  * on CFBD's detected live status, which can lag by several minutes.
@@ -85,20 +111,23 @@ export function GameDayBanner() {
         'home_total_yards, away_total_yards, home_rushing_yards, away_rushing_yards, ' +
         'home_passing_yards, away_passing_yards, home_turnovers, away_turnovers, ' +
         'home_timeouts_remaining, away_timeouts_remaining, current_quarter, game_clock, ' +
-        'possession, down, distance, yardline'
+        'possession, down, distance, yardline, sport, venue, bb_stats, spread_line_tn, total_points_line'
       )
-      .eq('sport', 'football')
+      .in('sport', ['football', 'basketball', 'womens_basketball'])
       .in('status', ['pregame', 'live', 'final', 'calculated'])
+      // Only recent and future rows matter (the newest final is at most a
+      // couple of days old); ascending from there keeps the soonest games.
+      .gte('kickoff_time', new Date(Date.now() - 3 * 86400000).toISOString())
       .order('kickoff_time', { ascending: true })
-      .limit(20)
+      .limit(40)
       .then(({ data }) => {
-        const picked = pickBannerGame((data as LiveGame[]) ?? []);
+        const picked = pickBannerGame((data as unknown as LiveGame[]) ?? []);
         setLiveGame(picked);
         setPastKickoff(picked ? new Date(picked.kickoff_time).getTime() <= Date.now() : false);
       });
   }, []);
 
-  // Fetch the active Tennessee Football game for the banner
+  // Fetch the active Tennessee game (any sport) for the banner
   useEffect(() => {
     fetchActiveGame().then(() => setLoading(false));
   }, [fetchActiveGame]);
@@ -158,6 +187,12 @@ export function GameDayBanner() {
           <div className="w-full flex">
             {loading ? (
               <div className="w-full bg-vgd-card border border-white/[0.07] rounded-lg h-[220px] lg:h-[320px] animate-pulse" />
+            ) : liveGame && isBasketball(liveGame) ? (
+              pastKickoff ? (
+                <div className="w-full h-[220px] lg:h-[320px]"><BasketballScoreboard game={liveGame} /></div>
+              ) : (
+                <BasketballUpcomingCard game={liveGame} />
+              )
             ) : pastKickoff && liveGame ? (
               <LiveGameStatsPanel initialGame={liveGame} />
             ) : (
