@@ -15,6 +15,16 @@ import { DailyPoll } from '../components/polls/DailyPoll';
 import { LastGameLeaders, SeasonLeadersFootball, AllSportLeaders } from '../components/leaderboard/SeasonLeaderboards';
 import type { LiveGame } from '../components/game/LiveGameStatsPanel';
 
+// Main-board Question of the Day draws from every sport, except that from
+// Nov 28 2026 through Jan 28 2027 it is limited to football and basketball
+// (requested by David). The restriction lapses on its own after that date.
+// Module-level so the array identity is stable across renders.
+const QOTD_FOOTBALL_BASKETBALL_ONLY_UNTIL = '2027-01-28';
+const MAIN_QOTD_CATEGORIES =
+  new Date().toISOString().split('T')[0] <= QOTD_FOOTBALL_BASKETBALL_ONLY_UNTIL
+    ? ['football', 'basketball']
+    : ['football', 'basketball', 'baseball', 'lady-vols'];
+
 // Calendar-day difference in America/New_York, not raw elapsed hours — a
 // Saturday night game should still count as "recent" through all of the
 // following Sunday regardless of what time it kicked off.
@@ -91,10 +101,12 @@ function BasketballColumn({ game }: { game: LiveGame }) {
   if (game.status === 'pregame') return <BasketballMain game={game} />;
   return (
     <div className={`flex flex-col gap-4 h-full ${game.status === 'live' ? '' : 'lg:overflow-y-auto'}`}>
-      {/* The predictor keeps its natural height (no inner scrolling); the leaderboard takes what's left.
+      {/* Live: the (compact) predictor keeps its natural height when it fits, but on desktop it
+          may shrink and scroll inside its own card so the leaderboard always keeps at least
+          ~220px on screen instead of being pushed below the fixed-height column.
           After the game the stretch-by-stretch summary can be long, so the column scrolls instead. */}
-      <div className="flex-none"><BasketballMain game={game} /></div>
-      <div className={`flex-1 min-h-[320px] ${game.status === 'live' ? 'lg:min-h-0' : ''}`}><GameLeaderboard game={game} /></div>
+      <div className={game.status === 'live' ? 'flex-none lg:flex-initial lg:min-h-0' : 'flex-none'}><BasketballMain game={game} /></div>
+      <div className={`flex-1 min-h-[320px] ${game.status === 'live' ? 'lg:min-h-[220px]' : ''}`}><GameLeaderboard game={game} /></div>
     </div>
   );
 }
@@ -228,7 +240,7 @@ export default function Home() {
         <DiscussionBoard
           roomCategory="main"
           title="VOL DISCUSSION BOARD"
-          qotdSportCategories={['football', 'basketball', 'baseball', 'lady-vols']}
+          qotdSportCategories={MAIN_QOTD_CATEGORIES}
           style={{ height: `${PREDICTOR_COLUMN_HEIGHT}px` }}
         />
 

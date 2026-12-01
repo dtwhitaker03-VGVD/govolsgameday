@@ -123,16 +123,20 @@ export function DiscussionBoard({
     const today = new Date().toISOString().split('T')[0];
     let query = supabase
       .from('questions_of_the_day')
-      .select('id, question')
+      .select('id, question, sport_category')
       .eq('active_date', today)
-      .limit(1);
+      .order('sport_category');
 
     if (qotdSportCategories && qotdSportCategories.length > 0) {
       query = query.in('sport_category', qotdSportCategories);
     }
 
-    query.maybeSingle().then(({ data }) => {
-      if (data) setQotd(data as QotD);
+    // Several sports can have a question dated today; rotate through them by
+    // day so a multi-sport board doesn't show an arbitrary one.
+    query.then(({ data }) => {
+      if (!data || data.length === 0) return;
+      const dayIndex = Math.floor(Date.parse(today) / 86400000);
+      setQotd(data[dayIndex % data.length] as QotD);
     });
   }, [qotdSportCategories]);
 
