@@ -2270,3 +2270,31 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-12-02 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked 2026-12-02 → 2026-12-05 (4 polls, 20 trivia). 12-02 through 12-04 were already fixed in earlier runs (#321, #322, #324) and still look right. Fixes made today are all for **2026-12-05**: the poll plus 3 trivia questions.
+
+### daily_polls.8b3158ae — 2026-12-05 — ✅ applied
+- **Before:** "What era of Tennessee football would you most want to relive?" (Neyland / Majors / Fulmer / Heupel)
+- **After:** "Bowl selections come out tomorrow. Which kind of bowl matchup storyline would get you most fired up?" A first-ever meeting with a new opponent / A rematch with a past bowl opponent / A ranked, top-15 showdown / A game against a former Vols coach's team
+- **Why:** Standing rule: polls must be tied to the current game. The old poll was a general nostalgia poll. The new one ties to Sunday's bowl selections, doesn't assume a result, and doesn't overlap the 12-01 (destination), 12-02 (conference of opponent) and 12-04 (opt-outs) polls.
+
+### trivia_questions.c8c62e2c — 2026-12-05 / slot 2 — ✅ applied
+- **Before:** "Before returning to Tennessee, Kellie Harper had head coaching success at which two other programs?" **Western Carolina and NC State** / Baylor and LSU / Duke and UConn / Stanford and Notre Dame
+- **After:** "Kellie Harper, a former Lady Vols point guard, was hired back to Tennessee in April 2019 right after leading which program to that year's NCAA Sweet 16?" Middle Tennessee / **Missouri State** (B) / Western Kentucky / Drake
+- **Why:** The fact was wrong. Harper was a head coach at *three* programs before Tennessee (Western Carolina, NC State and Missouri State), and the stated answer left out the one she came from. The distractors were also elite programs that were easy to rule out. Verified (UTsports/ESPN): she led Missouri State to the 2019 Sweet 16 and was hired by Tennessee on April 9, 2019.
+
+### trivia_questions.0629d0ab — 2026-12-05 / slot 3 — ✅ applied (option D only)
+- **Before:** option D "A heart murmur discovered pre-draft only"
+- **After:** option D "A broken foot"
+- **Why:** The "...pre-draft only" wording was meta commentary that gave the option away. The answer is still B (blood clots).
+
+### trivia_questions.5c35b8da — 2026-12-05 / slot 5 — ✅ applied
+- **Before:** "...national championships ... is six. In which years were they won?" Only 1951 and 1998 / **1938, 1940, 1950, 1951, 1967, 1998** / 1990, 1998, 2001, 2016, 2022, and 2024 / 1938, 1998, and four unnamed earlier seasons
+- **After:** "Tennessee officially claims six football national championships. Which of these years is NOT one of them?" 1940 / **1956** (B) / 1967 / 1998
+- **Why:** The question said "six" and only one option listed six years, so it answered itself. "Four unnamed earlier seasons" was a made-up option. The claimed titles are 1938, 1940, 1950, 1951, 1967 and 1998. The 1956 team went 10-0 in the regular season and lost the Sugar Bowl, and Tennessee does not claim a title for it.
+
+### Not changed
+- Slot 1 (Neyland Stadium sits on the Tennessee River): correct.
+- Slot 4 (Chase Dollander, 2022 SEC Pitcher of the Year): verified (UTsports). He was the second Vol ever to win it, after Luke Hochevar in 2005.
