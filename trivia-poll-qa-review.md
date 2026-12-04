@@ -2270,3 +2270,35 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-12-04 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked 2026-12-04 → 2026-12-07 (4 polls, 20 trivia). 12-04 through 12-06 were already fixed in earlier runs (#324, #327, #328) and still look right. Fixes made today are all for **2026-12-07** (the day after bowl selections): the poll plus 4 trivia questions.
+
+### daily_polls.bd849451 — 2026-12-07 — ✅ applied
+- **Before:** "What is the most important position for Tennessee football success?" (QB / O-line / Edge / Secondary)
+- **After:** "The Vols' postseason matchup is set. What's your first reaction to the draw?" Love it. Great opponent and a great stage / Solid, but I hoped for a bigger game / Tough draw. This one will be a battle / Just happy to get one more game with this team
+- **Why:** Standing rule: polls must be tied to the current game. The old poll was about football in general. The new one reacts to Sunday's selection, works whatever the opponent turns out to be, and doesn't assume a result.
+
+### trivia_questions.cbeb9b4a — 2026-12-07 / slot 2 — ✅ applied
+- **Before:** "Tamika Catchings was inducted into the Naismith Basketball Hall of Fame as part of which class...?" (2020)
+- **After:** "Tennessee fans who tailgate on boats along the Tennessee River next to Neyland Stadium are known as what?" The Orange Fleet / **The Vol Navy** (B) / The River Rats / The Smokey Squadron
+- **Why:** Too many Catchings questions close together (12-03 slot 5, 12-13 slot 3, 11-08 slot 1). The Vol Navy isn't covered anywhere within ±30 days.
+
+### trivia_questions.70c3e478 — 2026-12-07 / slot 3 — ✅ applied
+- **Before:** "Which Tennessee sport saw its national TV ratings ... grow substantially in the 2020s...?" Only tennis... / Only golf... / Not applicable / **Baseball**
+- **After:** "Tennessee capped its 2022 season by beating Clemson 31-14 in the Orange Bowl, its first New Year's Six bowl win since 2004. How many games did the Vols win that season?" 9 / 10 / **11** (C) / 12
+- **Why:** The original had meta and "Not applicable" options and a claim that couldn't be checked. The replacement ties into bowl season. Verified (AP/Fox): the 31-14 Orange Bowl win capped an 11-win season (11-2) and was the first New Year's Six win since 2004. The Milton MVP question on 11-05 is more than 30 days earlier and asks a different fact.
+
+### trivia_questions.2a33ebfb — 2026-12-07 / slot 4 — ✅ applied
+- **Before:** "At Pat Summitt's 700th career win milestone, only one other women's basketball coach had more career wins. Who?" (Jody Conradt)
+- **After:** "Which longtime 'Voice of the Vols,' who called Tennessee football on the radio from 1968 through 1998, was famous for the touchdown call 'Give him six!'?" Bob Kesling / Larry Munson / **John Ward** (C) / Eli Gold
+- **Why:** The 700th-win claim couldn't be verified, and Summitt already appears on 12-04, 12-06, 12-15 and 12-21. Verified (Volopedia/UTsports): Ward called Vols football 1968–1998, and "Give him six!" was his touchdown call. The distractors are other well-known SEC radio voices (Kesling is the current Vols voice).
+
+### trivia_questions.be47b8ae — 2026-12-07 / slot 5 — ✅ applied (distractors)
+- **Before:** 75-74 / **70-69** / 85-70 / 60-58
+- **After:** 76-75 / **70-69** (B) / 72-71 / 65-64
+- **Why:** The question says "one-point loss," so the 85-70 and 60-58 options ruled themselves out. All four are now one-point scores. Verified (MSU Athletics/Fox): Michigan State won 70-69 on March 28, 2010.
+
+### Not changed
+- Slot 1 (Tony Vitello / first-round MLB Draft picks, 2018–2025): accurate.
