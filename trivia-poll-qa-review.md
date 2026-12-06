@@ -2270,3 +2270,27 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-12-06 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked 2026-12-06 → 2026-12-09 (4 polls, 20 trivia). 12-06 through 12-08 were already fixed in earlier runs (#328, #329, #330) and still look right. Fixes made today are all for **2026-12-09**: the poll plus 2 trivia questions.
+
+### daily_polls.296a18f8 — 2026-12-09 — ✅ applied
+- **Before:** "Who is the best pass rusher Tennessee has ever produced?" (Reggie White / John Henderson / Derek Barnett / Da'Quan Jones)
+- **After:** "The Vols' bowl game is a few weeks out. How confident are you heading into it?" Very confident. This team should handle business / Cautiously optimistic / It feels like a toss-up / Nervous. It's a tough matchup
+- **Why:** Standing rule: polls must be tied to the current game. The old one was an all-time list. The new one is a confidence poll on the upcoming bowl and doesn't assume a result.
+
+### trivia_questions.c36e76c1 — 2026-12-09 / slot 3 — ✅ applied
+- **Before:** "Chamique Holdsclaw was the #1 overall pick in which year's WNBA Draft?" (1999)
+- **After:** "Tennessee opened 2016 by routing a No. 12-ranked Big Ten team 45-6 in the Outback Bowl in Tampa. Which team?" Iowa / **Northwestern** (B) / Michigan State / Wisconsin
+- **Why:** Repeats 12-27 slot 3, which asks about the same 1999 Holdsclaw No. 1 pick, and Holdsclaw is overused (11-26, 1-07). Verified (ESPN/CBS): Tennessee beat No. 12 Northwestern 45-6 on Jan. 1, 2016.
+
+### trivia_questions.c893255c — 2026-12-09 / slot 4 — ✅ applied
+- **Before:** "Ray Mears coached Tennessee for how many seasons...?" 5 seasons / 3 seasons / 30 seasons / **"About 15 seasons (1962-1977)"**
+- **After:** "In the 2016 Music City Bowl win over Nebraska, Derek Barnett passed Reggie White as Tennessee's career sacks leader. What career sack was the record-breaker?" 29th / 31st / **33rd** (C) / 36th
+- **Why:** The answer gave itself away with dates and "About." Mears is also covered on 12-16 and 1-04, which uses the same "15 seasons" fact. Verified (Yahoo/Fox/UPI): Barnett's 33rd sack broke White's record of 32 in the 38-24 win on Dec. 30, 2016. Barnett also ties back to the original pass-rusher poll.
+
+### Not changed
+- Slot 1 (the Grove is at Ole Miss): accurate.
+- Slot 2 (Al Wilson, consensus All-American in 1998): accurate.
+- Slot 5 (David Price played at Vanderbilt, not Tennessee; Senzel, Helton and Crochet were all Vols): accurate.
