@@ -48,9 +48,13 @@ async function espnGet(url: string): Promise<Json | null> {
 
 /** Tennessee's regular-season schedule from ESPN, in the shape syncSchedule uses. */
 async function scheduleFromEspn(year: number): Promise<ScheduleGame[] | null> {
-  const d = await espnGet(`${ESPN_BASE}/teams/${TENNESSEE_ESPN_ID}/schedule?season=${year}&seasontype=2`);
-  const events: Json[] | undefined = d?.events;
-  if (!Array.isArray(events) || events.length === 0) return null;
+  // Regular season (type 2) plus the postseason (type 3: CFP rounds, bowls), which ESPN lists
+  // separately and only once the games are set. A missing postseason list is normal.
+  const [reg, post] = await Promise.all(
+    [2, 3].map((t) => espnGet(`${ESPN_BASE}/teams/${TENNESSEE_ESPN_ID}/schedule?season=${year}&seasontype=${t}`)),
+  );
+  if (!Array.isArray(reg?.events) || reg.events.length === 0) return null;
+  const events: Json[] = [...reg.events, ...(Array.isArray(post?.events) ? post.events : [])];
 
   const games: ScheduleGame[] = [];
   for (const e of events) {

@@ -332,9 +332,12 @@ async function espnGet(url: string): Promise<Json | null> {
 }
 
 async function buildUpcomingFromEspn(year: number): Promise<{ payload: Record<string, unknown> } | null> {
-  const sched = await espnGet(`${ESPN_BASE}/teams/${TENNESSEE_ESPN_ID}/schedule?season=${year}&seasontype=2`);
-  const events: Json[] | undefined = sched?.events;
-  if (!Array.isArray(events) || events.length === 0) return null;
+  // Regular season (type 2) plus the postseason (type 3: CFP rounds, bowls), listed separately by ESPN.
+  const [reg, post] = await Promise.all(
+    [2, 3].map((t) => espnGet(`${ESPN_BASE}/teams/${TENNESSEE_ESPN_ID}/schedule?season=${year}&seasontype=${t}`)),
+  );
+  if (!Array.isArray(reg?.events) || reg.events.length === 0) return null;
+  const events: Json[] = [...reg.events, ...(Array.isArray(post?.events) ? post.events : [])];
 
   const now = Date.now();
   const future = events
