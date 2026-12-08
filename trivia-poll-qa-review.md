@@ -2270,3 +2270,30 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-12-08 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked 2026-12-08 through 2026-12-11 (4 polls + 20 trivia). 12-08, 12-09 and 12-10 were already fixed in earlier runs (#330, #331, #332) and re-checked clean. 12-11 had 4 items changed.
+
+### daily_polls.e60b0c82 — 2026-12-11 / poll — ✅ applied
+- **Before:** "What should the Vols' top football priority be this offseason?" (Quarterback depth / The offensive line / The pass rush / The secondary)
+- **After:** "The bowl game is coming up. Which Vols position group has the most to prove?" (The quarterbacks / The offensive line / The pass rush / The secondary)
+- **Why:** Per David's 2026-10-12 standing instruction, polls should be tied to the upcoming game. Same four position groups, now framed around the bowl and independent of the result.
+
+### trivia_questions.9ba37862 — 2026-12-11 / slot 2 — ✅ applied
+- **Before:** Vitello "recruiting approach" question (Recruiting exclusively walk-ons / Not applicable / Emphasizing power hitting... / Avoiding all in-state recruits)
+- **After:** Tennessee's 2024-25 season, a second straight Elite Eight, ended with a 69-50 loss to which No. 1 seed? Duke / **Houston** / Florida / Auburn
+- **Why:** "Not applicable" and absurd distractors; the correct answer was the only real option. Verified: UTsports, ESPN recap (Mar. 30, 2025). Category changed to Vol Basketball History.
+
+### trivia_questions.868975f8 — 2026-12-11 / slot 4 — ✅ applied
+- **Before:** "Multiple Lady Vols have been named Final Four Most Outstanding Player... True or false?" (False, no standout performances have ever occurred / Not applicable / The award doesn't exist / True)
+- **After:** Pat Summitt won her first national championship in 1987, routing which team 67-44 in the title game in Austin? Texas / Old Dominion / **Louisiana Tech** / Long Beach State
+- **Why:** Broken True/False with joke and non-answer options. Rebuilt as a 4-option question. Candace Parker is already heavily covered (11-11, 11-28, 1-04, 1-05), so the new question uses the 1987 title game instead. Verified: SI Vault, 1987 championship game record (Frank Erwin Center, 67-44).
+
+### trivia_questions.1bd579f7 — 2026-12-11 / slot 5 — ✅ applied
+- **Before:** "Does the University of Tennessee manage formal trademark licensing...?" (Yes / no licensing policy / not trademarked / Not applicable)
+- **After:** On Jan. 1, 1991, Tennessee erased a 16-0 halftime deficit and won 23-22 on Tony Thompson's TD with 31 seconds left in the Sugar Bowl. Which team? Virginia Tech / Clemson / Penn State / **Virginia**
+- **Why:** Broken yes/no question with a "Not applicable" option. Replaced with a hard question tied to bowl season. Verified: Allstate Sugar Bowl history, On3. Category changed to Vol Football History.
+
+### Not changed
+- Slot 1 (Barnes hired 2015) and slot 3 (Patterson to the Vikings in 2013): accurate.
