@@ -171,13 +171,13 @@ interface FirecrawlScrapeResult {
 }
 
 interface FirecrawlMapResult {
-  links?: string[];
+  links?: Array<{ url: string; title?: string; description?: string }>; // v2: objects, not strings
 }
 
 // Step 1: Scrape a list/section page to get markdown + links
 async function scrapeListPage(url: string): Promise<FirecrawlScrapeResult | null> {
   await throttleFirecrawl();
-  const res = await fetch("https://api.firecrawl.dev/v1/scrape", {
+  const res = await fetch("https://api.firecrawl.dev/v2/scrape", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -188,6 +188,9 @@ async function scrapeListPage(url: string): Promise<FirecrawlScrapeResult | null
       formats: ["markdown", "links"],
       onlyMainContent: true,
       timeout: 15000,
+      // v2 returns a cached copy up to 2 days old by default; list pages
+      // change several times a day, so always fetch fresh.
+      maxAge: 0,
     }),
   });
 
@@ -201,7 +204,7 @@ async function scrapeListPage(url: string): Promise<FirecrawlScrapeResult | null
 // Step 2: Scrape an individual article URL for real headline, thumbnail, body, publish date
 async function scrapeArticle(url: string): Promise<FirecrawlScrapeResult | null> {
   await throttleFirecrawl();
-  const res = await fetch("https://api.firecrawl.dev/v1/scrape", {
+  const res = await fetch("https://api.firecrawl.dev/v2/scrape", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

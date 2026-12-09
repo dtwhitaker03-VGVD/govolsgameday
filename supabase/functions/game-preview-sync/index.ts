@@ -21,13 +21,15 @@ const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
 // their bot-detection WAF with no content — Firecrawl's own fetching gets
 // through and returns real markdown.
 async function scrapePage(url: string): Promise<string> {
-  const res = await fetch("https://api.firecrawl.dev/v1/scrape", {
+  const res = await fetch("https://api.firecrawl.dev/v2/scrape", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       "Authorization": `Bearer ${FIRECRAWL_API_KEY}`,
     },
-    body: JSON.stringify({ url, formats: ["markdown"] }),
+    // maxAge: 0 — v2 serves a cached copy up to 2 days old by default; previews
+    // change through the week (line, injuries), so always fetch fresh.
+    body: JSON.stringify({ url, formats: ["markdown"], maxAge: 0 }),
   });
   const data = await res.json();
   if (!res.ok || !data?.success) {
