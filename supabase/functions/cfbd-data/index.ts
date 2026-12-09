@@ -195,7 +195,7 @@ async function articleScrape(url: string, sportCategory: string) {
   if (!url) return json({ error: "Missing URL" }, 400);
 
   try {
-    const res = await fetch("https://api.firecrawl.dev/v1/scrape", {
+    const res = await fetch("https://api.firecrawl.dev/v2/scrape", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

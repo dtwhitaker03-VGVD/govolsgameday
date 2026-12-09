@@ -83,7 +83,7 @@ interface ExtractedClassStats {
 // ─── Firecrawl scrape ──────────────────────────────────────────────────────────
 
 async function scrapePage(url: string): Promise<string> {
-  const res = await fetch("https://api.firecrawl.dev/v1/scrape", {
+  const res = await fetch("https://api.firecrawl.dev/v2/scrape", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -94,6 +94,9 @@ async function scrapePage(url: string): Promise<string> {
       formats: ["markdown"],
       onlyMainContent: true,
       timeout: 20000,
+      // v2 returns a cached copy up to 2 days old by default; recruiting
+      // pages change daily, so always fetch fresh.
+      maxAge: 0,
     }),
   });
 
@@ -822,7 +825,7 @@ Deno.serve(async (req: Request) => {
   const urlParam = urlObj.searchParams.get("url");
   const mapMode = urlObj.searchParams.get("map") === "1";
   if (debug && mapMode && urlParam) {
-    const res = await fetch("https://api.firecrawl.dev/v1/map", {
+    const res = await fetch("https://api.firecrawl.dev/v2/map", {
       method: "POST",
       headers: { "Content-Type": "application/json", "Authorization": `Bearer ${FIRECRAWL_API_KEY}` },
       body: JSON.stringify({ url: urlParam, search: urlObj.searchParams.get("search") || undefined }),
