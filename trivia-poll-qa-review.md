@@ -2270,3 +2270,34 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-12-09 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked 2026-12-09 through 2026-12-12 (4 polls + 20 trivia). 12-09, 12-10 and 12-11 were already fixed in earlier runs (#331, #332, #335) and re-checked clean. 12-12 had 4 items changed.
+
+### daily_polls.b763fb2b — 2026-12-12 / poll — ✅ applied
+- **Before:** "What rival game matters most to Vol fans?" (Alabama / Florida / Georgia / Vanderbilt)
+- **After:** "How do you expect the Vols' bowl game to play out?" (A high-scoring shootout / A low-scoring defensive grind / One team pulls away early / It comes down to the final possession)
+- **Why:** Per David's 2026-10-12 standing instruction, polls should be about the upcoming game. The new poll asks how the game will play out without predicting a winner.
+
+### trivia_questions.c0fcf3db — 2026-12-12 / slot 1 — ✅ applied
+- **Before:** "Thompson-Boling Arena also historically hosted the home games of which other Vol team, before it moved elsewhere?" (Lady Vols basketball / Football / Softball / Baseball)
+- **After:** Alvin Kamara, the 2017 NFL Offensive Rookie of the Year, was drafted by which team? Atlanta Falcons / Carolina Panthers / **New Orleans Saints** / Tampa Bay Buccaneers
+- **Why:** Factually wrong. The Lady Vols still play at Thompson-Boling (now Food City Center), so "before it moved elsewhere" is false. The arena is also already covered 11-14, 11-17, 11-20, 11-23 and 1-02. Verified: Saints/UTsports (3rd round, 67th overall, 2017). Category changed to Vol Football History.
+
+### trivia_questions.c35a31b0 — 2026-12-12 / slot 3 — ✅ applied
+- **Before:** "Which SEC coach is most frequently cited as a historical parallel to Robert Neyland...?" (No other SEC school has ever had a legendary coach / Vanderbilt's coaches, broadly / Bear Bryant / Not applicable)
+- **After:** Chuck Webb ran for 250 yards as Tennessee held off which SWC champion 31-27 in the Cotton Bowl on Jan. 1, 1990? Texas A&M / **Arkansas** / Houston / Baylor
+- **Why:** Opinion-based question ("most frequently cited") with "Not applicable" and absurd options. Replaced with a bowl-history question. Verified: 1990 Cotton Bowl Classic record, Deseret News AP recap. Category changed to Vol Football History.
+
+### trivia_questions.75863817 — 2026-12-12 / slot 4 — ✅ applied
+- **Before:** "The Lady Vols program's cumulative NCAA Tournament win total ranks among the highest... True or false?" (Among the lowest in Division I / Zero total tournament wins / True / Not applicable)
+- **After:** Kim Caldwell was hired in April 2024 as the fourth Lady Vols head coach of the NCAA era. Which school did she leave? Glenville State / Middle Tennessee / **Marshall** / Belmont
+- **Why:** Broken True/False with joke and "Not applicable" options. The tournament-streak angle is already on 12-04, so the replacement uses a different fact. Glenville State is a real trap answer, because she coached there before Marshall. Verified: ESPN and CBS Sports (Apr. 7, 2024).
+
+### Not changed
+- Slot 2 (ice hockey is not a UT varsity sport): accurate, fine as an easy question.
+- Slot 5 (Bernard King, Hall of Fame 2013): accurate.
+
+### Flag for a future run
+- 2027-01-11 slot 5 says the Sugar Bowl capping the 1990 season was "remembered for Chuck Webb's huge rushing day". That's wrong: Webb's 250-yard game was the Jan. 1, 1990 Cotton Bowl, and the Jan. 1, 1991 Sugar Bowl (Virginia) is already on 12-11. Fix it when its run comes up.
