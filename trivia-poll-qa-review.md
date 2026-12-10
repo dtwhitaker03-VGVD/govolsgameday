@@ -2270,3 +2270,38 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-12-10 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked 2026-12-10 through 2026-12-13 (4 polls + 20 trivia). 12-10, 12-11 and 12-12 were already fixed in earlier runs (#332, #335, #336) and re-checked clean. The 12-10 preview also corrected stale category labels on 12-10 slots 2–4. 12-13 had 5 items changed.
+
+### daily_polls.411ac1f8 — 2026-12-13 / poll — ✅ applied
+- **Before:** "Who is the best Vol baseball hitter of all time?" (Todd Helton / Blake Burke / Christian Moore / Nick Senzel)
+- **After:** "With the bowl game coming up, which Vols bowl win is your all-time favorite?" (The 1999 Fiesta Bowl that clinched the 1998 national title / The 1986 Sugar Bowl rout of No. 2 Miami / The 1991 Sugar Bowl comeback over Virginia / The 2022 Orange Bowl win over Clemson)
+- **Why:** Per David's 2026-10-12 standing instruction, polls should be about current football and tied to the upcoming game. This one ties to bowl week and doesn't depend on the result.
+
+### trivia_questions.1bb8d389 — 2026-12-13 / slot 1 — ✅ applied
+- **Before:** "Alongside football, which Tennessee sport has ... 8 national titles?" with option "Wrestling (not sponsored by Tennessee)"
+- **After:** Which Tennessee program won eight NCAA national championships between 1987 and 2008? **Women's basketball** / Men's basketball / Baseball / Softball
+- **Why:** The wrestling option explained itself in parentheses, and "Alongside football" implied football also has 8 titles (it claims 6).
+
+### trivia_questions.09bf6eca — 2026-12-13 / slot 2 — ✅ applied
+- **Before:** "Does Tennessee men's basketball's average home attendance rank among the top programs nationally?" (Not applicable / football crossover promotions / Yes / No, minimal)
+- **After:** Which Tennessee outfielder, who homered in all three finals games vs Texas A&M, was 2024 CWS Most Outstanding Player? Christian Moore / Blake Burke / Billy Amick / **Dylan Dreiling**
+- **Why:** Yes/no question with a "Not applicable" option. Verified: NCAA, MLB.com. Category changed to Vol Baseball History.
+
+### trivia_questions.b8b160f9 — 2026-12-13 / slot 4 — ✅ applied
+- **Before:** "Which Tennessee player earned unanimous or near-unanimous First-Team All-SEC honors...?" (No Tennessee player has ever made First-Team All-SEC / Not applicable / Grant Williams / Only walk-ons make All-SEC)
+- **After:** Tennessee's "Sugar Vols" routed No. 2 Miami 35-7 in the Jan. 1, 1986 Sugar Bowl. Which backup-turned-starter QB was MVP? Tony Robinson / **Daryl Dickey** / Andy Kelly / Jeff Francis
+- **Why:** Joke and "Not applicable" options. Grant Williams is already covered 12-21 and 1-12. Verified: Allstate Sugar Bowl (Miller-Digby Award), Wikipedia. Category changed to Vol Football History.
+
+### trivia_questions.939866ee — 2026-12-13 / slot 5 — ✅ applied
+- **Before:** "Tennessee first qualified for the expanded, 12-team College Football Playoff in which season?" (2016 / 2022 / 2019 / 2024)
+- **After:** A freshman Peyton Manning helped Tennessee beat Virginia Tech 45-23 in the 1994 Gator Bowl. With Jacksonville's stadium being rebuilt, which city hosted the game? Tallahassee / Orlando / **Gainesville** / Atlanta
+- **Why:** Repeated 12-06 slot 5 (first CFP game), and it was too easy for a hard slot, since 2024 was the first 12-team season. Verified: 1994 Gator Bowl record (Ben Hill Griffin Stadium, Dec. 30, 1994).
+
+### Not changed
+- Slot 3 (Catchings drafted No. 3 by the Indiana Fever in 2001): accurate.
+
+### Flag for a future run
+- 2027-01-07 slot 4 says Tennessee "did not play Florida State in a bowl game during the 1998-99 postseason". That's wrong: the Vols beat FSU 23-16 in the Jan. 4, 1999 Fiesta Bowl to win the title. Fix it when its run comes up.
