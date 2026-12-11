@@ -2270,3 +2270,30 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-12-11 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked 2026-12-11 through 2026-12-14 (4 polls + 20 trivia). 12-11, 12-12 and 12-13 were already fixed in earlier runs (#335, #336, #338) and re-checked clean. 12-14 had 4 items changed.
+
+### daily_polls.3deb2e78 — 2026-12-14 / poll — ✅ applied (options only)
+- **Before:** A lot, it sets the tone / Some / Not much / Only if it's a playoff game
+- **After:** A lot. A bowl win sets the tone for next year / Somewhat. It's an early read on the young players / Not much. The roster will change too much by fall / Not at all. Bowl games are their own thing
+- **Why:** The question (bowl game shaping next season) already ties to the upcoming game. But "Only if it's a playoff game" doesn't apply to a bowl, and the other three options were bare amounts. The new options are a clear four-step scale with reasons.
+
+### trivia_questions.220f2c0e — 2026-12-14 / slot 1 — ✅ applied
+- **Before:** "The SEC's cross-institutional academic partnership ... is commonly known by what name?" (Not applicable / SEC Tech / SECU / The SEC has no academic partnerships)
+- **After:** With Texas and Oklahoma joining in 2024, how many member schools does the SEC have? 14 / 15 / **16** / 18
+- **Why:** "Not applicable" and self-eliminating options, and too obscure for an easy slot.
+
+### trivia_questions.baf1a9d9 — 2026-12-14 / slot 4 — ✅ applied
+- **Before:** "Has Tennessee's athletic department ... invested in digital fan engagement tools...?" (Yes / not a priority for any department / Not applicable / No digital strategy has ever existed)
+- **After:** Derek Dooley's first team lost the 2010 Music City Bowl 30-27 in 2OT after a controversial end-of-regulation clock ruling. Which team won? **North Carolina** / Virginia Tech / NC State / Louisville
+- **Why:** Broken yes/no question. Replaced with a bowl-history question. Verified: UTsports and GoHeels recaps (Dec. 30, 2010). Category changed to Vol Football History.
+
+### trivia_questions.73d54276 — 2026-12-14 / slot 5 — ✅ applied
+- **Before:** "What was widely discussed about the ending of Tennessee's 2022 loss to South Carolina?" (lopsided loss with no late drama / a missed late field goal and defensive execution issues / tie / Tennessee won)
+- **After:** South Carolina knocked No. 5 Tennessee out of the 2022 playoff race with a November upset in Columbia. How many points did the Gamecocks score? 49 / 56 / **63** / 70
+- **Why:** Factually wrong. The 63-38 loss was a blowout, not a late field-goal finish, so the marked answer was false and the "lopsided" distractor was closer to the truth. It also had joke options. Verified: UTsports, CBS Sports (Nov. 19, 2022).
+
+### Not changed
+- Slot 2 (Bruce Pearl, 2010 Elite Eight) and slot 3 (Manning returned for the 1997 season): accurate. Slot 2 shares a topic with 12-07 slot 5 but asks a different fact.
