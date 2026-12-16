@@ -2270,3 +2270,40 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-12-16 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked 2026-12-16 → 2026-12-19. 12-16, 12-17 and 12-18 were already fixed in earlier runs (PRs #341, #342, #344). For 12-19 I checked 1 poll and 5 trivia questions. I found 4 issues and applied all 4 fixes.
+
+### daily_polls.6f309eb1 — 2026-12-19 / poll — ✅ applied
+- **Before:** "What would mean more to Vol basketball fans?" (Beating Kentucky / Winning the SEC / Final Four / National title)
+- **After:** "Beyond the final score, what would make the Vols' bowl trip a success?" — Young players getting meaningful snaps / A strong showing against a quality opponent / Momentum for recruiting and the transfer portal / Seniors going out on a high note
+- **Why:** David's 10-12 rule says polls must be about current TN football and tied to the upcoming game. The new poll is result-neutral and its angle hasn't been used in the 12-01 → 12-18 bowl polls.
+
+### trivia_questions.4fe87faa — 2026-12-19 / slot 2 — ✅ applied
+- **Before:** "Todd Raleigh's Tennessee tenure ran approximately during which years?" — 1960-1970 / 2017-2024 / 1990-2000 / 2007-2011 (D)
+- **After:** "Todd Raleigh coached Tennessee baseball from 2008 to 2011. Which longtime Vols coach (1990-2007) did he replace?" — **Rod Delmonico (A)** / Dave Serrano / Tony Vitello / Paul Mainieri
+- **Why:** The old question never said what Raleigh did. "Approximately" plus the 2007 start was imprecise (he coached the 2008–2011 seasons). The three wrong decades were throwaways. Verified: Delmonico coached 1990–2007 and Raleigh was hired in June 2007 (utsports.com, Wikipedia).
+
+### trivia_questions.da1c113b — 2026-12-19 / slot 3 — ✅ applied
+- **Before:** The SEC Media Days question had the options "Media Days doesn't exist" / "Not applicable" / Hoover, Alabama / "Each school hosts its own separate event".
+- **After:** "Before the SEC began rotating Media Days to cities like Atlanta, Nashville, Dallas and Tampa … the event was held for years at the Wynfrey Hotel in which Alabama city?" — Mobile / Huntsville / **Hoover (C)** / Montgomery
+- **Why:** Three of the options eliminated themselves. Kept the fact but used real cities as the wrong answers. Verified: the Wynfrey in Hoover hosted most years through 2021, with rotations to Atlanta 2018/2022/2025, Nashville 2023, Dallas 2024 and Tampa 2026 (Saturday Down South, On3, SI).
+
+### trivia_questions.e3f66adf — 2026-12-19 / slot 5 — ✅ applied
+- **Before:** A broken True/False about Texas's athletic budget, with options True / Vanderbilt largest / No school discloses / Not applicable.
+- **After:** "Kentucky's 10-7 win in Lexington in 2011 snapped Tennessee's winning streak in the series at how many straight games?" — 17 / 21 / 31 / **26 (D)**
+- **Why:** The True/False was broken and wasn't about Tennessee. Verified: UK won 10-7 on Nov. 26, 2011, ending a 26-game Vols streak (utsports.com, ukathletics.com). The Beer Barrel questions on 12-06 and 1-11 cover a different fact.
+
+### Not changed
+- Slot 1 (Neyland, "The General"): accurate. 11-25 asks about Neyland's win total, which is a different fact.
+- Slot 4 (Dobbs, "Passtronaut", aerospace engineering): accurate (ESPN, UT engineering), and no duplicate.
+
+### Rejected candidates
+- 2016 Bristol attendance (used 12-02).
+- "Delmonico's three CWS trips" (couldn't verify, so I left it out of the question).
+
+### Flag for future run
+- The 12-20 poll (best in-state recruit) and the 12-21 → 12-25 polls still need bowl tie-ins.
+- 12-27 slot 5, 1-07 slot 4 and 1-11 slot 5 are still outstanding, plus the 1-13 and 1-17 Yes/No formats.
+- 12-23 slot 2, 12-25 slot 2, 1-08 slots 4–5 and 1-15 slots 2/5 read as vague "in general terms" questions. Expect rebuilds.
