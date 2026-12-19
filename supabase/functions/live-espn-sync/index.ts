@@ -128,13 +128,15 @@ interface EspnSummary {
 }
 
 // ─── Result mapping ───────────────────────────────────────────────────────────
-// ESPN's displayResult is one of: Touchdown, Field Goal, Missed FG, Punt, Punt
+// ESPN's displayResult is one of: Touchdown, Field Goal, Missed FG, Blocked FG, Punt, Punt
 // Touchdown (a punt returned for a score — still a punt for the offense),
 // Fumble, Interception, Downs, End Of Half / End of Game. Unmapped results are
 // left unsettled rather than guessed, since a wrong settlement corrupts scoring.
 function mapDriveResult(result: string): string | null {
   const r = result.toUpperCase().trim();
-  if (r.includes("MISSED") && (r.includes("FIELD GOAL") || r.includes("FG"))) return "turnover_on_downs";
+  // A blocked FG ("BLOCKED FG", 2026-12-19 vs Iowa) scores like a miss. Left
+  // unmapped it held the pick window open and blocked auto-finalize.
+  if ((r.includes("MISSED") || r.includes("BLOCKED")) && (r.includes("FIELD GOAL") || r.includes("FG"))) return "turnover_on_downs";
   if (r.includes("PUNT")) return "punt";
   if ((r.includes("FUMBLE") && !r.includes("OWN")) || r.includes("INTERCEPTION") || r === "INT") return "turnover";
   if (r.includes("FIELD GOAL") || r === "FG") return "field_goal";
