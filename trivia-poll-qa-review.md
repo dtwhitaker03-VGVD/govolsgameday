@@ -2270,3 +2270,35 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-12-21 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked 2026-12-21 → 2026-12-24. 12-21, 12-22 and 12-23 were already fixed in earlier runs (PRs #347, #348, #350; the 12-20 preview also changed one word in 12-21 slot 5). For 12-24 I checked 1 poll and 5 trivia questions. I found 4 issues and applied all 4 fixes.
+
+### daily_polls.4ce01959 — 2026-12-24 / poll — ✅ applied
+- **Before:** "Who is the best Lady Vol basketball player of the 2010s?" (DeShields / Russell / Jackson / Nared)
+- **After:** "It's Christmas Eve! Which bowl game gift would you most want from the Vols?" — A dominant defensive performance / A big day from the offense / A breakout game from a young player / A memorable send-off for the seniors
+- **Why:** David's 10-12 rule says polls must be about current TN football and tied to the upcoming game. The new poll fits the date, is result-neutral, and its angle hasn't been used in the 12-01 → 12-23 polls.
+
+### trivia_questions.405591cf — 2026-12-24 / slot 1 — ✅ applied (options only)
+- **Before:** Options were "Not applicable" / Liam Doyle / "No Tennessee pitcher has been drafted since the 1990s" / "Only hitters get drafted from Tennessee"
+- **After:** Drew Beam / **Liam Doyle (B)** / Chase Dollander / AJ Russell (question unchanged)
+- **Why:** Three options eliminated themselves. The fact checks out: Cardinals, No. 5 overall, July 2025 (MLB.com, theScore, On3). The wrong answers are other Vitello-era pitchers. 11-26 asks about Doyle's strikeout record, a different fact.
+
+### trivia_questions.91744003 — 2026-12-24 / slot 4 — ✅ applied
+- **Before:** "The SEC has been among the most represented conferences in CFP appearances… True or false?" — True / "never had a CFP participant" / "Not applicable" / "least represented"
+- **After:** "Which SEC school's football stadium is famously nicknamed 'Death Valley'?" — **LSU (A)** / Auburn / Ole Miss / Arkansas
+- **Why:** The True/False was broken and the CFP topic is saturated in the window (11-24, 12-06, 1-14, 1-17). The SEC/16-team, Texas/Oklahoma and SEC-title-count ideas were rejected as duplicates of 11-29, 12-14 and 12-29.
+
+### trivia_questions.c6c7f18f — 2026-12-24 / slot 5 — ✅ applied
+- **Before:** "Which Tennessee assistant coach served as offensive coordinator during the 1998 title run?" (David Cutcliffe)
+- **After:** "Which coach, a former Vols player, led Tennessee from 1955 to 1962 and won the 1956 SEC title with Johnny Majors at tailback?" — Harvey Robinson / Jim McDonald / Bill Battle / **Bowden Wyatt (D)**
+- **Why:** The old question was ambiguous. Cutcliffe left to become Ole Miss head coach on Dec. 2, 1998, and RB coach Randy Sanders called plays in the title-clinching Fiesta Bowl (Saturday Down South, UPI), so a fan could argue for Sanders. Cutcliffe also repeats 1-21 slot 3. Verified: Wyatt coached 1955–62 and won the 1956 SEC title and National Coach of the Year, with Majors as Heisman runner-up (Volopedia, Wikipedia).
+
+### Not changed
+- Slot 2 (Allan Jones Aquatic Center opened in 2008): accurate (utsports.com, Volopedia).
+- Slot 3 (Dooley followed Kiffin in January 2010): accurate. 12-14 asks about Dooley's 2010 Music City Bowl, a different fact.
+
+### Flag for future run
+- Poll 12-25 (unbreakable record) still needs a bowl tie-in.
+- 12-25 slot 2, 12-27 slots 1/5, 1-07 slot 4, 1-11 slots 4–5, 1-08 slots 4–5 and 1-15 slots 2/5 are still outstanding.
