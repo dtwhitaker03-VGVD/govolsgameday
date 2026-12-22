@@ -2270,3 +2270,31 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-12-22 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked 2026-12-22 → 2026-12-25. 12-22, 12-23 and 12-24 were already fixed in earlier runs (PRs #348, #350, #351). For 12-25 I checked 1 poll and 5 trivia questions. I found 3 issues, including 1 factual error, and applied all 3 fixes.
+
+### daily_polls.c4b04c00 — 2026-12-25 / poll — ✅ applied
+- **Before:** "What Tennessee football record will never be broken?" (Manning passing yards / Jamal Lewis rushing / Berry INTs / "17-game shutout streak (1938-40)")
+- **After:** "Merry Christmas, Vol Nation! What are you wearing to watch the bowl game?" — A classic orange jersey / Smokey Grey gear / A vintage Vols shirt / Whatever my lucky game-day outfit is
+- **Why:** David's 10-12 rule says polls must be tied to the upcoming game. The new poll fits the date and is result-neutral. The old option D's "17-game shutout streak" was also unverified. This clears the last non-bowl poll flagged in earlier runs.
+
+### trivia_questions.31265c5d — 2026-12-25 / slot 2 — ✅ applied
+- **Before:** "Tennessee baseball's program has reached the NCAA Tournament how many total times as of the mid-2020s, in general terms?" — "Zero times" / "Several dozen times…" / "Over 50 times" / "Every year since 1950"
+- **After:** "What jersey number did Peyton Manning wear at Tennessee?" — 12 / **16 (B)** / 18 / 10
+- **Why:** The old question was vague ("in general terms"), and the options overlapped or gave themselves away. Manning wore No. 16 at UT, and 18 (his NFL number) is a deliberate near-miss. The other recent Manning questions (12-13 Gator Bowl, 12-14 return year, 12-16/12-29 draft) cover different facts.
+
+### trivia_questions.f39371e8 — 2026-12-25 / slot 5 — ❌ factual error, ✅ applied
+- **Before:** "Which Tennessee defensive assistant from the 1990s went on to a notable career as an NFL defensive coordinator with Tampa Bay?" Answer: Monte Kiffin.
+- **After:** "Which 1960s Vols quarterback, nicknamed 'The Swamp Rat,' was the first UT signal-caller to throw for 1,000 yards in a season?" — Bubba Wyche / Condredge Holloway / Andy Kelly / **Dewey Warren (D)**
+- **Why:** The premise was false: Monte Kiffin never coached at Tennessee in the 1990s. He was Tampa Bay's DC from 1996 to 2008 and came to UT only in 2009 under his son Lane. A John Chavis replacement was rejected because Chavis is on 1-01 and 1-06. Verified: Warren ("The Swamp Rat", 1965–67) was the first UT QB to throw for 1,000 yards in a season (utsports.com, Volopedia, Wikipedia).
+
+### Not changed
+- Slot 1 (Vescovi from Uruguay): accurate and easy. 1-20 mentions Vescovi but asks about a different fact.
+- Slot 3 (Eric Berry, 2009 Thorpe Award): accurate. The earlier Berry draft question on 12-18 was replaced, so there's no clash.
+- Slot 4 (Danny White hired Heupel): accurate. 1-07 slot 3 asks about White's prior school, a different fact.
+
+### Flag for future run
+- 12-27 slots 1/5, 1-07 slot 4, 1-11 slots 4–5, 1-08 slots 4–5 and 1-15 slots 2/5 are still outstanding.
+- 1-01 slot 3 and 1-06 slot 3 both ask about John Chavis / 1998 DC, so one should be replaced when it comes into range.
