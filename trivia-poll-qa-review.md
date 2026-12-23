@@ -2270,3 +2270,40 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-12-13 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked 2026-12-13 through 2026-12-16 (4 polls + 20 trivia). 12-13, 12-14 and 12-15 were already fixed in earlier runs (#338, #339, #340) and re-checked clean. 12-16 had all 6 items changed.
+
+### daily_polls.559c7a12 — 2026-12-16 / poll — ✅ applied
+- **Before:** "Which position should the Vols target hardest in the transfer portal this winter?" (QB / OL / DL / CB)
+- **After:** "Which side of the ball will decide the Vols' bowl game?" (The offense / The defense / Special teams / The coaching staff's game plan)
+- **Why:** Per David's 2026-10-12 standing instruction, polls should be tied to the upcoming game, and a portal question is about the offseason. The new poll doesn't depend on the result.
+
+### trivia_questions.44ec4cc3 — 2026-12-16 / slot 1 — ✅ applied
+- **Before:** 2024 team home-run record ("Fewer than 30 / About 184 / Around 100 / Around 50")
+- **After:** Who was Tennessee's head coach from 2018 to 2020, immediately before Josh Heupel? Butch Jones / **Jeremy Pruitt** / Derek Dooley / Lane Kiffin
+- **Why:** Duplicate of 12-17 slot 2 and 12-27 slot 5, which ask about the same 184-HR record. Also, "About 184" was the only precise option, which gave the answer away. Category changed to Vol Football History.
+
+### trivia_questions.3909a1f4 — 2026-12-16 / slot 2 — ✅ applied
+- **Before:** "Does Tennessee's athletic department sponsor track and field, swimming...?" (sponsors no other sports / Not applicable / False / True)
+- **After:** When Tennessee or Alabama wins the Third Saturday in October game, how do the winners traditionally celebrate? Ringing a victory bell / **Lighting victory cigars** / Painting the opponent's logo / Passing a trophy jug
+- **Why:** Broken True/False with "Not applicable". Verified: ESPN (2022), Alabama Crimson White, Cigar Aficionado. Category changed to Vol Football History.
+
+### trivia_questions.6130796c — 2026-12-16 / slot 3 — ✅ applied
+- **Before:** "Which Tennessee coach followed Ray Mears ... including the move into Thompson-Boling Arena?" (Don DeVoe)
+- **After:** Lady Vols forward Rickea Jackson was taken No. 4 overall in the 2024 WNBA Draft by which team? **Los Angeles Sparks** / Dallas Wings / Seattle Storm / Indiana Fever
+- **Why:** Duplicate of 11-20 slot 5 (who oversaw the 1987 move to Thompson-Boling) and 1-14 slot 2 (DeVoe's tenure). Verified: UTsports (Apr. 15, 2024). Category changed to Lady Vols History.
+
+### trivia_questions.df66f506 — 2026-12-16 / slot 4 — ✅ applied
+- **Before:** Ben Joyce velocity range ("Around 70/90/80/105 mph")
+- **After:** In 2022, Josh Heupel's offense led the nation in scoring for the first time in program history. How many points per game? 39.1 / 43.3 / **46.1** / 49.8
+- **Why:** Duplicate of 11-28 slot 4 (Joyce's 105.5 mph pitch) and 1-09 slot 2. Verified: UTsports 2022 highlights (46.1 ppg, 525.5 ypg, both national leaders). Category changed to Vol Football History.
+
+### trivia_questions.569a1f46 — 2026-12-16 / slot 5 — ✅ applied
+- **Before:** "Which team drafted Peyton Manning #1 overall in 1998?" (Colts)
+- **After:** Manning went No. 1 to the Colts in 1998. Which QB did San Diego take at No. 2? Tim Couch / Akili Smith / **Ryan Leaf** / Charlie Batch
+- **Why:** Too easy for a hard slot. The new version keeps the Manning draft theme. Verified: Pro Football Hall of Fame draft history.
+
+### Flagged for future runs
+- Baseball 2024 home-run record is still on both 12-17 slot 2 and 12-27 slot 5. One of those should change when its run comes up.
