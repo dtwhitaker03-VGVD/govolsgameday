@@ -2270,3 +2270,36 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-12-07 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked 2026-12-07 through 2026-12-10 (4 polls + 20 trivia). 12-07, 12-08 and 12-09 were already fixed in earlier runs (#329, #330, #331) and re-checked clean. 12-10 had 6 items changed.
+
+### daily_polls.ffe2fc77 — 2026-12-10 / poll — ✅ applied
+- **Before:** "Bowl season is coming. What kind of postseason opponent do you most want for the Vols?" (An SEC rematch / A Big Ten blue blood / A Big 12 contender / Anyone in the playoff)
+- **After:** "Bowl prep is in full swing. Which matchup inside the game are you most eager to watch?" (Our quarterback against their secondary / Our pass rush against their offensive line / Our run game against their front seven / Our secondary against their top receiver)
+- **Why:** Stale. Bowl matchups were set 12-06, and the question repeats the 12-02 poll. The new poll is tied to the upcoming bowl game and doesn't depend on its result.
+
+### trivia_questions.2e3e4541 — 2026-12-10 / slot 2 — ✅ applied
+- **Before:** Allan Houston "set a program single-game scoring record with 43 points against LSU in 1990"
+- **After:** Butch Jones' first bowl win: which Big Ten team did Tennessee beat 45-28 in the TaxSlayer Bowl on Jan. 2, 2015? Purdue / **Iowa** / Michigan / Illinois
+- **Why:** Factually wrong. The school record is Tony White's 51 vs. Auburn (1987), and before that Ron Widby's 50 vs. LSU (1967). Houston also already appears 11-25 and 12-27. Verified: UTsports, ESPN, Hawkeyesports (45-28, EverBank Field).
+
+### trivia_questions.54897b7c — 2026-12-10 / slot 3 — ✅ applied
+- **Before:** "UConn holds the NCAA record ... with 11 as of the mid-2020s. How many does Tennessee have?" (15 / 0 / 8 / 2)
+- **After:** Dalton Knecht transferred to Tennessee in 2023 from which school? Northern Iowa / North Dakota State / **Northern Colorado** / Northern Arizona
+- **Why:** UConn won its 12th title in 2025, so "11" is outdated. "0" is a giveaway option, and 12-23 slot 5 already covers the Lady Vols' 8 titles. Verified: UTsports signing release (May 11, 2023).
+
+### trivia_questions.0e698051 — 2026-12-10 / slot 4 — ✅ applied
+- **Before:** "Is Tennessee's athletic department ... generally expected to operate with a significant degree of financial self-sufficiency...?" (Yes / funds 100% of academic budget / no connection / Not applicable)
+- **After:** Tennessee beat No. 18 Wisconsin 21-17 in the Outback Bowl on Jan. 1, 2008. Which Vols QB threw for 365 yards and was MVP? Casey Clausen / Jonathan Crompton / Rick Clausen / **Erik Ainge**
+- **Why:** Broken yes/no question with a "Not applicable" option and absurd distractors, so it was rebuilt as a real hard question tied to bowl season. Verified: 2008 Outback Bowl recap (Ainge 25-of-43, 365 yards, 2 TD, MVP).
+
+### trivia_questions.9443802e — 2026-12-10 / slot 5 — ✅ applied
+- **Before:** "Which Tennessee shot-blocking big men anchored the interior defense...?" with meta options like "Chris Lofton (a guard, not a shot-blocker)"
+- **After:** Jonas Aidoo, a first-team All-SEC big man in 2023-24, transferred to play for John Calipari at which SEC school? **Arkansas** / Kentucky / Alabama / LSU
+- **Why:** The distractors explained themselves in parentheses, which gave the answer away, and Plavsic was already covered 11-16. Verified: CBS Sports and Arkansas athletics (committed Apr. 29, 2024).
+
+### Not changed
+- 12-10 slot 1 (2024 baseball title, first CWS Finals since 1951): accurate, fine as an easy question.
+- 12-07 through 12-09: already fixed in earlier runs and re-checked clean.
