@@ -2270,3 +2270,33 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-11-29 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+- Window: 2026-11-29 → 2026-12-02. 11-29 through 12-01 were already fixed (#317/#318/#319), so this run reviewed 12-02: 1 poll and 5 trivia rows.
+- 12-02 had 4 issues: an off-topic NBA poll, a trivial Florida-mascot question whose answer was given away in its own option (slot 1), a broken True/False (slot 4), and a question whose options mixed coaches from different eras (slot 5). All fixed. Slots 2 and 3 are kept.
+
+### daily_polls.2fe88f44 — 2026-12-02 — ✅ applied
+- **Before:** "Who is the best NBA player from Tennessee basketball?"
+- **After:** "Bowl selections are this weekend. Which kind of postseason opponent would you most like the Vols to draw?" A Big Ten power / A Big 12 contender / An ACC rival / Notre Dame or another independent
+- **Why:** Polls must be about the next football game. This one points to bowl selection and doesn't depend on any result.
+
+### trivia_questions.4ff63792 — 2026-12-02 / slot 1 — ✅ applied (full replacement, category → Vol Football History)
+- **Before (SEC Knowledge):** "Florida's mascot, distinct from Tennessee's Smokey, is what animal?" (… / Alligator (Gators) ✔)
+- **After:** "What color is the Power T on the side of Tennessee's football helmets?" A White, B Orange ✔, C Smokey gray, D Black
+- **Why:** The correct option literally said "(Gators)", and mascot questions are already overused. The new question is an easy one about Tennessee itself, with no duplicate within ±30 days.
+
+### trivia_questions.1e472d11 — 2026-12-02 / slot 4 — ✅ applied (full replacement, category → Vol Football History)
+- **Before (Lady Vols History):** "Multiple Lady Vols alumnae have earned WNBA Rookie of the Year honors... True or false?" (False / True ✔ / The award doesn't exist / Not applicable)
+- **After:** "In September 2016, Tennessee beat Virginia Tech 45-24 in front of an NCAA-record crowd of 156,990. Where was the game played?" A Bristol Motor Speedway ✔, B Neyland Stadium, C Lane Stadium, D Nissan Stadium
+- **Why:** This was a broken True/False with non-answers. A Catchings Rookie of the Year replacement was considered, but Catchings already appears on 11-08, 12-07 and 12-13. Verified the 156,990 crowd and the 45-24 final ([Wikipedia](https://en.wikipedia.org/wiki/Battle_at_Bristol), [SI/AP](https://www.si.com/college/2016/09/11/ap-fbc-t25-virginia-tech-tennessee-record-crowd)). The question doesn't use the "Battle at Bristol" name, so it doesn't give away the answer.
+
+### trivia_questions.f09c62d9 — 2026-12-02 / slot 5 — ✅ applied (full replacement)
+- **Before:** "Which Tennessee coaches led the program through a full decade (2010-2020) without ever qualifying for the College Football Playoff...?" (Only Robert Neyland / Fulmer, Neyland, Dickey / Majors, Fulmer, Neyland / Dooley, Jones, Pruitt ✔)
+- **After:** "On Oct. 1, 2016, Tennessee won 34-31 at Georgia on a 43-yard Hail Mary as time expired. Which receiver caught Josh Dobbs' game-winner?" A Josh Malone, B Jauan Jennings ✔, C Josh Smith, D Ethan Wolf
+- **Why:** The old version was negatively framed, and its wrong options named coaches who had no possible connection to the 2010s. The new question pairs with slot 2 (Butch Jones's 2016 comebacks) without giving away that answer. The wrong options are all 2016 Vol pass catchers.
+
+### Not changed
+- Slot 2 is correct: Butch Jones's 2016 team and the walk-off win at Georgia.
+- Slot 3 is correct: Drew Gilbert went to Houston at No. 28 in 2022.
+- Note: slots 2, 4 and 5 all cover the 2016 season. That's intentional, as a theme day.
+- Up next: polls are missing for 12-10, 12-11 and 12-14. Duplicates to fix: 12-16 slot 4 (Joyce velocity) and 12-17 slot 3 (Goodrich).
