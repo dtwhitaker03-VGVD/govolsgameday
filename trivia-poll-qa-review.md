@@ -2270,3 +2270,36 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-11-30 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked 2026-11-30 → 2026-12-03 (4 polls, 20 trivia). 11-30 through 12-02 were already fixed in earlier runs (#318, #319, #321) and still look right. Fixes made today are all for **2026-12-03**: the poll plus 4 of the 5 trivia questions.
+
+### daily_polls.2a765ad3 — 2026-12-03 — ✅ applied
+- **Before:** "What is the best Vol baseball team of all time?" (2024 national champs / 2021 CWS return / 2022 record-setting / 1995 SEC title)
+- **After:** "Bowl practices are about to start. What do you most want to see the Vols sharpen before their postseason game?" A more consistent passing game / A tougher run defense / Cleaner special teams / More reps for the young players
+- **Why:** Standing rule: polls must be about TN football and tied to the upcoming or previous game. The new poll looks ahead to bowl prep and doesn't assume a result.
+
+### trivia_questions.b6f84e1e — 2026-12-03 / slot 2 — ✅ applied
+- **Before:** "What year did Tennessee baseball return to the College World Series in Omaha for the first time since 2005?" 2015 / 2021 / 1995 / **2005**
+- **After:** "On Oct. 15, 2022, Tennessee beat No. 3 Alabama 52-49 at Neyland Stadium on a 40-yard field goal as time expired. Which Vols kicker made it?" Brent Cimaglia / Aaron Medley / **Chase McGrath** (C) / Daniel Lincoln
+- **Why:** The "2005" option gave itself away because the question already says "since 2005". The question also nearly duplicates 12-21 slot 1, which asks about the same 2021 CWS return. Verified (AP): McGrath's 40-yarder at the final whistle won it 52-49. All the distractors are former Vols kickers.
+
+### trivia_questions.a5a0b27e — 2026-12-03 / slot 3 — ✅ applied
+- **Before:** Directors' Cup "upper tier" question with the options "The Directors' Cup doesn't exist" and "Not applicable"
+- **After:** "In Josh Heupel's first season, 2021, Tennessee lost a 48-45 overtime shootout in the Music City Bowl in Nashville. Which Big Ten team beat the Vols?" Iowa / **Purdue** (B) / Wisconsin / Minnesota
+- **Why:** The original wasn't answerable as written: it had meta and "Not applicable" distractors and a vague claim. The replacement ties into bowl season. Verified (UTsports/CBS): Purdue won 48-45 in OT on Dec. 30, 2021.
+
+### trivia_questions.817da6e5 — 2026-12-03 / slot 4 — ✅ applied
+- **Before:** "Has a Tony Vitello assistant coach left Tennessee's staff to become a Division I head coach elsewhere?" (options included "contractually barred" and "Not applicable")
+- **After:** "In 2024, Dylan Sampson broke Tennessee's single-season record for rushing touchdowns on his way to SEC Offensive Player of the Year. How many rushing TDs did he score in the regular season?" 17 / 19 / **22** (C) / 25
+- **Why:** Meta and non-answer options, and the correct answer was obvious from its wording. Vitello is also covered on 11-13. Verified (SI/UTsports): 22 rushing TDs, a school record, and SEC Offensive Player of the Year.
+
+### trivia_questions.25f2f0c7 — 2026-12-03 / slot 5 — ✅ applied (wording only)
+- **Before:** "...won three Olympic gold medals ... across the 2004, 2008, and 2012 Games?"
+- **After:** "Which former Lady Vol won Olympic gold in women's basketball at four straight Games, from Athens 2004 through Rio 2016?" (answer is still D, Tamika Catchings)
+- **Why:** Catchings won four golds (2004, 2008, 2012, 2016), so "three" undersold her record.
+
+### Not changed
+- 12-03 slot 1 (Vol Walk: Peyton Manning Pass and Phillip Fulmer Way): accurate and fine as is.
+- Catchings shows up again on 12-07 (slot 2) and 12-13 (slot 3). Those runs should swap them out so she isn't repeated so often.
