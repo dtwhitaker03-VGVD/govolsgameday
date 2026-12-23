@@ -2270,3 +2270,35 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-12-05 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked 2026-12-05 → 2026-12-08 (4 polls, 20 trivia). 12-05 through 12-07 were already fixed in earlier runs (#327, #328, #329) and still look right. Fixes made today are all for **2026-12-08**: the poll plus 4 trivia questions.
+
+### daily_polls.d1377038 — 2026-12-08 — ✅ applied
+- **Before:** "What single thing would most improve Tennessee baseball right now?"
+- **After:** "Bowl practice is underway. What matters most to you in the Vols' postseason game?" Getting the win, no matter how it looks / Seeing the young guys get real snaps / A big send-off game from the seniors / Proving it against a quality opponent
+- **Why:** Standing rule: polls must be about TN football and tied to the current game. The new poll is about the bowl game and doesn't assume a result.
+
+### trivia_questions.60a56953 — 2026-12-08 / slot 2 — ✅ applied
+- **Before:** "Which national player-of-the-year award did Candace Parker win multiple times as a Lady Vol?" Cy Young / **Naismith** / Doak Walker / Heisman
+- **After:** "Tennessee's official school colors are orange and what?" Black / **White** (B) / Gray / Navy
+- **Why:** The distractors were from other sports, so the answer was obvious. "Multiple times" is also doubtful: Parker's repeat honors were the Wade Trophy and AP Player of the Year, and the Naismith appears to have been 2008 only. Parker is also asked about on 11-28. The replacement is a simple easy-slot question.
+
+### trivia_questions.c11639a4 — 2026-12-08 / slot 3 — ✅ applied
+- **Before:** SEC 2024 scheduling-model question with "Not applicable" / "Eliminating conference play entirely" / "A 20-game schedule"
+- **After:** "After Tennessee and quarterback Nico Iamaleava parted ways in April 2025, which school did he transfer to, near his Southern California hometown?" USC / **UCLA** (B) / Oregon / Arizona State
+- **Why:** The original had meta and absurd options and was overlong. Verified (CBS/ABC7/SI): Iamaleava and Tennessee split on April 12, 2025, and he committed to UCLA on April 20.
+
+### trivia_questions.b4e2a366 — 2026-12-08 / slot 4 — ✅ applied (distractors)
+- **Before:** #4 / #1 / **#11** / #16
+- **After:** #8 / #10 / **#11** (C) / #12
+- **Why:** A 1 or 16 seed reaching the Sweet 16 wasn't believable. The new options are all plausible seeds. The answer (11 seed, First Four entrant, 2014) is unchanged.
+
+### trivia_questions.b689729e — 2026-12-08 / slot 5 — ✅ applied
+- **Before:** "Which Tennessee coach's staff first implemented a true no-huddle, high-tempo offense...?" (Neyland / **Heupel** / Majors / Fulmer)
+- **After:** "Before becoming UCF's head coach in December 2017, Josh Heupel spent two seasons as offensive coordinator at which SEC school?" **Missouri** (A) / Arkansas / Ole Miss / Kentucky
+- **Why:** "First implemented" can't be pinned down, and the only modern coach among the options was clearly the answer, which is too easy for the hard slot. Verified (Mizzou Athletics/ESPN): Heupel was Missouri's OC in 2016–17, and UCF hired him on Dec. 5, 2017. The UCF question on 11-07 is more than 30 days earlier.
+
+### Not changed
+- Slot 1 (the band's "T" formation): accurate.
