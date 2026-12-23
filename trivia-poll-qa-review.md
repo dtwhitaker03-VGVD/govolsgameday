@@ -2270,3 +2270,41 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-12-03 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked 2026-12-03 → 2026-12-06 (4 polls, 20 trivia). 12-03 through 12-05 were already fixed in earlier runs (#322, #324, #327) and still look right. Fixes made today are all for **2026-12-06** (bowl selection Sunday): the poll plus all 5 trivia questions.
+
+### daily_polls.ca9c015a — 2026-12-06 — ✅ applied
+- **Before:** "Who deserves their number retired at Thompson-Boling Arena?" (Houston / Lofton / Grant Williams / King & Grunfeld)
+- **After:** "Bowl selections are today! Once the Vols' postseason destination is official, what's your plan?" Booking the trip. I'll be in the stands / Hosting a watch party at home / Watching at a sports bar with other Vol fans / Catching it on TV wherever I am
+- **Why:** Standing rule: polls must be about TN football and tied to the current game. The old poll was about basketball, and Lofton's No. 5 was actually retired in Jan. 2023, so it was factually stale too. The new poll ties to selection day and doesn't assume a result.
+
+### trivia_questions.6ada7596 — 2026-12-06 / slot 1 — ✅ applied
+- **Before:** Lady Vols "32 combined SEC titles ... True or false?" Not applicable / False, never won an SEC title / The SEC has no women's basketball / **True**
+- **After:** "Tennessee's annual rivalry with Alabama is traditionally known by what nickname?" The Iron Bowl / **The Third Saturday in October** (B) / The Egg Bowl / The World's Largest Outdoor Cocktail Party
+- **Why:** The true/false question was broken, with "Not applicable" and made-up options, and the "32" figure was unverified. The replacement is an easy football question that isn't repeated anywhere within ±30 days.
+
+### trivia_questions.64c10ca8 — 2026-12-06 / slot 2 — ✅ applied
+- **Before:** "The SEC sponsors more than 20 ... sports. Roughly how many...?" Exactly 2 / Exactly 5 / Over 100 / **More than 20**
+- **After:** "From 1925 until it was discontinued in 1998, Tennessee and Kentucky football played for what traveling trophy?" A golden boot / An old oaken bucket / **A beer barrel** (C) / A bronze pig
+- **Why:** The question gave away its own answer ("more than 20"). Verified (WBIR/On3/Volopedia): the Beer Barrel trophy ran from 1925 and was stopped in 1998 after a fatal drunk-driving crash involving Kentucky players.
+
+### trivia_questions.93ec27c3 — 2026-12-06 / slot 3 — ✅ applied (distractors)
+- **Before:** 500-500 / **1,098-208** / 50-10 / 200-300
+- **After:** 987-232 / 1,021-249 / **1,098-208** (C) / 1,124-187
+- **Why:** Three of the four options were absurd. The answer (1,098-208) is unchanged and correct.
+
+### trivia_questions.072a2401 — 2026-12-06 / slot 4 — ✅ applied
+- **Before:** Chase Burns bonus. Options: "No pitcher has ever been drafted from Tennessee" / Not applicable / Under $500,000 / **About $9.25 million, an MLB record at the time**
+- **After:** "Former Vols pitcher Chase Burns transferred to Wake Forest and went No. 2 overall in the 2024 MLB Draft. His signing bonus with the Reds set a draft record. How much was it?" $4.1 million / $6.5 million / **$9.25 million** (C) / $12.4 million
+- **Why:** The options were meta or non-answers. Verified (MLB.com/ESPN): a $9.25M draft-record bonus, just above Paul Skenes' $9.2M.
+
+### trivia_questions.88fbe30b — 2026-12-06 / slot 5 — ✅ applied
+- **Before:** "Under Rick Barnes, has Tennessee posted a notably strong true-road record...?" Not applicable / ... / "Tennessee has never played a true road SEC game" / **Yes**
+- **After:** "Tennessee's first College Football Playoff game, in December 2024, was a 42-17 first-round loss on the road to which eventual national champion?" Oregon / Texas / Notre Dame / **Ohio State** (D)
+- **Why:** The question was vague and the options were meta. Verified (AP/ESPN): Ohio State won 42-17 at Ohio Stadium on Dec. 21, 2024.
+- **Heads-up:** 12-13 slot 5 asks which season Tennessee first made the CFP. It's a different fact but the same topic, so that run should reword or swap it.
+
+### Not changed
+- Nothing was left unchanged on 12-06: the poll and all five trivia questions were fixed.
