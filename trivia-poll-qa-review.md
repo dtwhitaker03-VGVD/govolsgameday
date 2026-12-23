@@ -2270,3 +2270,35 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-12-14 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked 2026-12-14 through 2026-12-17 (4 polls + 20 trivia). 12-14, 12-15 and 12-16 were already fixed in earlier runs (#339, #340, #341) and re-checked clean. 12-17 had 5 items changed.
+
+### daily_polls.8bb8cff2 — 2026-12-17 / poll — ✅ applied
+- **Before:** "Who is the best Vol football player from outside Tennessee?" (Reggie White / Jamal Lewis / Jason Witten / Albert Haynesworth)
+- **After:** "Which position will produce the Vols' bowl game MVP?" (A quarterback / A running back / A wide receiver / A defensive player)
+- **Why:** Per David's 2026-10-12 standing instruction, polls should be about the upcoming game. This is a new angle not used in the 12-01 to 12-16 bowl polls, and it doesn't depend on the result.
+
+### trivia_questions.48a291bd — 2026-12-17 / slot 2 — ✅ applied
+- **Before:** "Tennessee's 2024 national championship team led the nation in which offensive statistical category?" (Walks allowed / Stolen bases / Home runs / Sacrifice bunts)
+- **After:** Vol fans often call their fan base and home region "Big ___ Country." Smoky / Rocky / **Orange** / Volunteer
+- **Why:** The 2024 home-run record is also on 12-27 slot 5, as flagged in the 12-13 log. "Walks allowed" is a pitching stat, so it was an invalid offensive option.
+
+### trivia_questions.696f0d6e — 2026-12-17 / slot 3 — ✅ applied
+- **Before:** "Dwayne Goodrich was part of the standout secondary on which team?" (The 1980s teams / 1960s / 2010s / The 1998 national championship team)
+- **After:** In August 2025, after back-to-back Elite Eights, Tennessee gave Rick Barnes what kind of contract? One-year deal / **Lifetime contract** / Five-year fixed contract / Coach-to-AD transition deal
+- **Why:** Goodrich was already covered on 11-18 slot 5 (his 1999 Fiesta Bowl pick-six). The decade options were vague, and only one was a specific team. Verified: CBS Sports, AP via NBC Sports (Aug. 28, 2025). Category changed to Vol Basketball History.
+
+### trivia_questions.2401e5c5 — 2026-12-17 / slot 4 — ✅ applied
+- **Before:** "Tennessee won the SEC regular-season title outright during the historic 2018-19 season, the same season the team reached its first-ever #1 national ranking..." (Did not compete / Finished last / Won it outright / Shared it with three other teams)
+- **After:** Tennessee won a share of the 2017-18 SEC regular-season title. Which team shared it? Kentucky / Florida / **Auburn** / Alabama
+- **Why:** Factually wrong twice. LSU won the 2018-19 SEC regular season, and Tennessee's first No. 1 ranking was in 2007-08 under Bruce Pearl, as 1-01 slot 4 says. It also had joke options. Verified: 2017-18 and 2018-19 SEC season records.
+
+### trivia_questions.c54fe1df — 2026-12-17 / slot 5 — ✅ applied
+- **Before:** 1982 Alabama win, Mike Terry end-zone interception
+- **After:** Tennessee QB Heath Shuler finished second in the 1993 Heisman voting behind which quarterback? **Charlie Ward** / Tommie Frazier / Danny Wuerffel / Eric Zeier
+- **Why:** The same 1982 Alabama game is already 12-15 slot 4, two days earlier. Verified: ESPN Heisman history, UTsports.
+
+### Not changed
+- Slot 1 ("It's Great to Be a Tennessee Volunteer"): fine as an easy question. The three wrong answers are clearly rival schools' cheers.
