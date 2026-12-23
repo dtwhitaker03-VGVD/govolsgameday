@@ -2270,3 +2270,30 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-12-12 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked 2026-12-12 through 2026-12-15 (4 polls + 20 trivia). 12-12, 12-13 and 12-14 were already fixed in earlier runs (#336, #338, #339) and re-checked clean. 12-15 had 4 items changed.
+
+### daily_polls.a9f0b913 — 2026-12-15 / poll — ✅ applied
+- **Before:** "Who is the best Vol football player of the 2010s?" (Alvin Kamara / Cordarrelle Patterson / A.J. Johnson / Derek Barnett)
+- **After:** "What game plan should the Vols lean on in the bowl game?" (Pound the run game and control the clock / Push the tempo and air it out / Win with defense and field position / Stay balanced and take what the defense gives)
+- **Why:** Per David's 2026-10-12 standing instruction, polls should be tied to the upcoming game. This angle is not used elsewhere in the 12-08 to 12-14 bowl polls, and it doesn't depend on the result.
+
+### trivia_questions.1a0fa272 — 2026-12-15 / slot 1 — ✅ applied
+- **Before:** "Pat Summitt's greatest rival throughout her career is most associated with which program?" (… / UConn)
+- **After:** Pat Summitt was often listed as "Pat Head Summitt." What was her maiden name? Hart / **Head** / Hill / Hale
+- **Why:** Duplicate of 11-28 slot 2 (Lady Vols' fiercest rival, UConn).
+
+### trivia_questions.e2015fdf — 2026-12-15 / slot 3 — ✅ applied (question text)
+- **Before:** "Which Tennessee coach had a brief mid-1990s tenure ... before later working in the NFL college ranks?"
+- **After:** "Which Tennessee men's basketball coach (1994-97), known for his hard-nosed style, later became head coach of the NBA's Toronto Raptors?" (same options, answer Kevin O'Neill)
+- **Why:** "NFL college ranks" is garbled. O'Neill went on to Northwestern, NBA assistant jobs and the Raptors head job in 2003-04. Verified: Wikipedia, UPI (Raptors hire, June 2003).
+
+### trivia_questions.3d3ddfe0 — 2026-12-15 / slot 5 — ✅ applied
+- **Before:** "Whose overall winning percentage at Tennessee ranks among the best of any coach in program history?" (Tyndall / Peterson / Barnes / Green)
+- **After:** During the 2024 NCAA Tournament, Rick Barnes passed which coach for the most NCAA Tournament wins in Tennessee men's basketball history? Ray Mears / Don DeVoe / **Bruce Pearl** / Jerry Green
+- **Why:** "Ranks among the best" is vague and not checkable. Replaced with a precise fact. Verified: Knoxville News Sentinel via Yahoo ("Rick Barnes passes Bruce Pearl for most NCAA Tournament wins in program history"). I didn't use "all-time winningest", because current sources still list Ray Mears (278) first.
+
+### Not changed
+- Slot 2 (2024 CWS Game 3, 6-5 over Texas A&M) and slot 4 (Johnny Majors, 1982 Alabama win): accurate. Slot 2 is a different fact from 12-13's Dreiling MOP question.
