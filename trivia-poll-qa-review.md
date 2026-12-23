@@ -2270,3 +2270,41 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-12-01 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked 2026-12-01 → 2026-12-04 (4 polls, 20 trivia). 12-01 through 12-03 were already fixed in earlier runs (#319, #321, #322) and still look right. Fixes made today are all for **2026-12-04**: the poll plus all 5 trivia questions.
+
+### daily_polls.512830f6 — 2026-12-04 — ✅ applied
+- **Before:** "What single thing has defined Lady Vols basketball most?"
+- **After:** "Bowl selections come out Sunday. How would you feel if some Vols skip the bowl game to get ready for the NFL Draft?" Totally fine. Protect the draft stock / Fine for seniors, but underclassmen should play / I wish everyone would suit up one more time / It depends on which bowl the Vols land in
+- **Why:** Standing rule: polls must be about TN football and tied to the current game. This one ties to bowl selection weekend and doesn't assume a result.
+
+### trivia_questions.4c02a7d1 — 2026-12-04 / slot 1 — ✅ applied
+- **Before:** "Pat Summitt's teams made 31 consecutive NCAA Tournament appearances ... True or false?" False / Only in the 1990s / **True** / Not applicable
+- **After:** "The NCAA women's basketball tournament began in 1982. How many straight NCAA Tournaments did Pat Summitt's Lady Vols make, from that first one through her final season in 2012?" 24 / 28 / **31** (C) / 35
+- **Why:** The true/false question was broken, with "Not applicable" and made-up options. It's rebuilt as a 4-option question: 1982 through 2012 is 31 tournaments.
+
+### trivia_questions.db7fdf0e — 2026-12-04 / slot 2 — ✅ applied
+- **Before:** "Which SEC school is Georgia's primary athletic rival...?" Not applicable / Auburn only / Alabama only / **Florida**
+- **After:** "Georgia meets which SEC rival every year in Jacksonville, in the game once nicknamed the 'World's Largest Outdoor Cocktail Party'?" Auburn / South Carolina / Alabama / **Florida** (D)
+- **Why:** "Not applicable" and the "X only" options were obvious throwaways. Also, calling Florida Georgia's *primary* rival is debatable, since Auburn plays Georgia in the Deep South's Oldest Rivalry. The new wording sticks to plain fact.
+
+### trivia_questions.1dc1f731 — 2026-12-04 / slot 3 — ✅ applied
+- **Before:** "Tennessee won the SEC Tournament championship in 2022 during the Vitello era. True or false?" Not applicable / **True** / False, never won / The SEC has no baseball tournament
+- **After:** "Tennessee baseball's 2022 team won both the SEC regular-season title and the SEC Tournament, beating Florida 8-5 in Hoover. What was the Vols' final record that year?" 49-17 / 53-12 / **57-9** (C) / 60-7
+- **Why:** The true/false question was broken and had meta options. Verified (UTsports/SI/On3): the Vols went 57-9, a program record for wins, and beat Florida 8-5 for their first SEC Tournament title since 1995.
+
+### trivia_questions.61bfd369 — 2026-12-04 / slot 4 — ✅ applied
+- **Before:** "Which Tennessee coach was fired after the 2012 season, following a 15-21 overall record?" (Derek Dooley)
+- **After:** "'Rocky Top,' the song Vol fans hear all game long at Neyland Stadium, was written in 1967 by which songwriting duo?" Johnny Cash and June Carter / **Boudleaux and Felice Bryant** (B) / Dolly Parton and Porter Wagoner / Chet Atkins and Jerry Reed
+- **Why:** The Dooley firing question was accurate, but it duplicates 11-22 slot 3 (Dooley fired after the Vanderbilt loss in 2012). The replacement is a different "Rocky Top" fact from 11-19 slot 1, which asks only what song fans sing.
+
+### trivia_questions.cf88e188 — 2026-12-04 / slot 5 — ✅ applied
+- **Before:** "Rick Barnes was fired by Texas in 2015 ... How many career wins did he have at Texas?" **402** / 150 / 250 / 600
+- **After:** "Rick Barnes parted ways with Texas in 2015 after reaching 16 NCAA Tournaments in 17 seasons. How many wins did he post at Texas, a school record?" 352 / 378 / **402** (C) / 431
+- **Why:** 402 was the only believable number, so the answer gave itself away. The new distractors are close to it. "Fired" was changed to "parted ways" because Texas officially called it a mutual parting, though UPI reported it as a firing. Verified (texassports.com): 402-180.
+
+### Not changed
+- Nothing was left unchanged on 12-04: the poll and all five trivia questions were fixed.
+- Earlier dates (12-01 to 12-03) were rechecked and still look right.
