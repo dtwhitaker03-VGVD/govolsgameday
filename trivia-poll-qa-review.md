@@ -2270,3 +2270,34 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-12-24 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked 2026-12-24 → 2026-12-27. 12-24, 12-25 and 12-26 were already fixed in earlier runs (PRs #351, #353, #354). For 12-27 I checked 1 poll and 5 trivia questions. I found 4 issues and applied all 4 fixes.
+
+### daily_polls.8e36961d — 2026-12-27 / poll — ✅ applied
+- **Before:** "Who is the best cornerback in Tennessee football history?" (Goodrich / Fair / Wade / Thompson)
+- **After:** "How do you want the Vols to open the bowl game?" — Take the ball and go score / Defer and start on defense / Take a deep shot on the very first snap / Pound the run and set the tone
+- **Why:** David's 10-12 rule says polls must be tied to the upcoming game. The new angle is result-neutral and hasn't been used in the 12-01 → 12-26 polls.
+
+### trivia_questions.88cb537d — 2026-12-27 / slot 3 — ✅ applied
+- **Before:** "Which team selected Chamique Holdsclaw with the #1 overall pick in the 1999 WNBA Draft?" (Mystics)
+- **After:** "The basketball court inside Thompson-Boling Arena is named what, in honor of the Lady Vols' legendary coach?" — **The Summitt (A)** / Pat's Place / Head Court / The Lady Vol Floor
+- **Why:** This was a second draft question on the same day as slot 2 (Allan Houston), and draft-team questions are saturated (12-11 → 12-16). Verified: the floor is named "The Summitt" (Volopedia, ESPN, Food City naming-rights coverage). The naming year is left out on purpose, because Volopedia says Jan. 2003 while ESPN/WKRN say 2005.
+
+### trivia_questions.11ce47a2 — 2026-12-27 / slot 4 — ✅ applied
+- **Before:** "…Was the 1938 team's regular season undefeated?" — "No, 1938 was a losing season" / "Tennessee did not field a team in 1938" / "The team was ineligible that year" / "Yes, the 1938 team went undefeated"
+- **After:** "Tennessee claims a share of the 1938 national title under Robert Neyland. What was that team's final record, capped by an Orange Bowl win?" — 10-1 / 9-0-1 / **11-0 (C)** / 10-0-1
+- **Why:** It was a broken yes/no question with three filler options. Verified: 10-0 regular season plus a 17-0 Orange Bowl win over Oklahoma = 11-0 (Wikipedia, utsports.com). The 12-01 slot 3 question asks for the bowl opponent, a different fact.
+
+### trivia_questions.f2dc50b8 — 2026-12-27 / slot 5 — ✅ applied (flagged since the 12-07 run)
+- **Before:** "…Approximately how many?" — "Exactly 100" / "Over 500" / "Under 50" / "About 184"
+- **After:** "Tennessee's 2024 national title team set a program record for home runs, second-most in NCAA history behind LSU's 188 in 1997. How many did the Vols hit?" — 169 / **184 (B)** / 152 / 176
+- **Why:** The options gave the answer away. Verified: 184 HR is a program record (prior record 158 in 2022) and second only to LSU's 188 in 1997 (Rivals, News4Jax/AP). All the wrong answers are below 188, so none can be ruled out by the clue. This is now the only 2024-HR question in the window (the 12-17 one was replaced earlier).
+
+### Not changed
+- Slot 1 (Mike Hamilton, AD 2003–2011): accurate. 12-25 (Danny White/Heupel) and 1-07 (White's prior school) cover different AD facts.
+- Slot 2 (Allan Houston drafted 11th by the Pistons in 1993): accurate. 11-25 slot 2 is about Houston as all-time scorer, a different fact.
+
+### Flag for future run
+- 1-01/1-06 slot 3 (duplicate Chavis questions), 1-07 slot 4 (FSU Fiesta error), 1-11 slots 4–5 (1997 SECCG repeat / Webb-Sugar error), 1-08 slots 4–5 and 1-15 slots 2/5 are still outstanding.
