@@ -161,6 +161,10 @@ export default function Home() {
         'lines_provider, lines_captured_at, tn_rushing_tds, tn_receiving_tds, tn_turnovers_forced'
       )
       .in('status', ['pregame', 'live', 'final', 'calculated'])
+      // Only recent and upcoming games: pickActiveGame never looks further back than
+      // yesterday, and without this floor the season's finished games fill the
+      // limit and push every upcoming game out of the result.
+      .gte('kickoff_time', new Date(Date.now() - 3 * 86400000).toISOString())
       .order('kickoff_time', { ascending: true })
       .limit(40)
       .then(({ data }) => {
