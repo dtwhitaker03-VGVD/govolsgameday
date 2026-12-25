@@ -1876,8 +1876,12 @@ export default function Admin() {
       )
       // These tools only handle sports with a predictor; baseball is schedule-only.
       .in('sport', ['football', 'basketball', 'womens_basketball'])
-      .order('kickoff_time', { ascending: false })
-      .limit(20);
+      // The past week onward, soonest first, plus any older game still live or
+      // unscored. The table holds the whole season, so sorting newest-first here
+      // would fill the list with games months away.
+      .or(`kickoff_time.gte.${new Date(Date.now() - 7 * 86400000).toISOString()},status.in.(live,final)`)
+      .order('kickoff_time', { ascending: true })
+      .limit(40);
     setGames((data ?? []) as unknown as LiveGame[]);
   }
 
