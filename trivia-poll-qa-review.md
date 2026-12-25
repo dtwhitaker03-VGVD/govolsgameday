@@ -2270,3 +2270,34 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-12-25 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked 2026-12-25 → 2026-12-28. 12-25, 12-26 and 12-27 were already fixed in earlier runs (PRs #353, #354, #355). For 12-28 I checked 1 poll and 5 trivia questions. I found 4 issues, including 2 factual errors, and applied all 4 fixes.
+
+### daily_polls.2a87fc26 — 2026-12-28 / poll — ✅ applied
+- **Before:** "What's your biggest hope for the Vols' postseason game?" — A win, period / Young players getting real snaps / A big day for the offense / A dominant defensive showing
+- **After:** "After the bowl game, which stat will you check first?" — Rushing yards / Turnovers / Third-down conversions / Sacks
+- **Why:** The old poll repeated 12-24's angle and options almost exactly (defense / offense / young players) and 12-08's "what matters most". The new angle is fresh and result-neutral.
+
+### trivia_questions.6914c414 — 2026-12-28 / slot 3 — ❌ factual error, ✅ applied (wording only)
+- **Before:** "…behind which star, a senior leader in the final season of that run?" (Holdsclaw)
+- **After:** "The Lady Vols won three straight national titles from 1996 to 1998. Which star forward played on all three title teams?" (options and answer B, Holdsclaw, unchanged)
+- **Why:** Holdsclaw was a junior in 1997-98 (class of 1999), not a senior. She did play on all three title teams (SI vault, NCAA News). Catchings (who arrived in 1997-98), Parker and Snow each came later, so the answer is unique.
+
+### trivia_questions.4bbe8ad3 — 2026-12-28 / slot 4 — ❌ factual error, ✅ applied
+- **Before:** "Which two Tennessee wide receivers were the team's key skill-position weapons during the 2022 upset of Alabama?" — Witten & Pickens / Price & Kent / Nash & Pearson / **Tillman & Hyatt**
+- **After:** "Before leading Tennessee's record-setting 2022 offense, quarterback Hendon Hooker transferred from which ACC school?" — NC State / **Virginia Tech (B)** / Louisville / Virginia
+- **Why:** The answer was wrong: Cedric Tillman missed the Alabama game after ankle surgery (ESPN/Thamel, SI). The wrong answers were also pairs from other eras, which made them easy to rule out. The 52-49 game itself is already on 12-03, and Hyatt is on 11-30, so I moved to a fresh fact. Hooker transferred from Virginia Tech before 2021, and there are no other Hooker questions in the window.
+
+### trivia_questions.d94e2168 — 2026-12-28 / slot 5 — ✅ applied
+- **Before:** "Multiple Lady Vols alumnae have moved into significant WNBA front-office or league leadership roles… True or false?" — True / "No alumna has ever…" / "Not applicable" / "Only men work in WNBA front offices"
+- **After:** "Which former Lady Vols guard, a 2003 Final Four starter under Pat Summitt, was hired as Duke's women's basketball head coach in July 2020?" — Kellie Harper / Nikki Caldwell / Semeka Randall / **Kara Lawson (D)**
+- **Why:** The True/False was broken and couldn't be checked. Verified: Lawson (UT 1999–2003, Final Fours in 2000, 2002 and 2003) was hired by Duke on July 11, 2020 (goduke.com, ESPN). All the wrong answers are former Lady Vols who became head coaches elsewhere.
+
+### Not changed
+- Slot 1 (Tennessee and Florida in the former SEC East): accurate and easy.
+- Slot 2 (Chris Lofton, SEC-record 431 threes): accurate (utsports.com). 1-18 asks about Lofton's jersey number, a different fact.
+
+### Flag for future run
+- 1-01/1-06 slot 3 (duplicate Chavis questions), 1-07 slot 4, 1-11 slots 4–5, 1-08 slots 4–5 and 1-15 slots 2/5 are still outstanding.
