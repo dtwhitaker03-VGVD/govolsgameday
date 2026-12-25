@@ -15,15 +15,10 @@ import { DailyPoll } from '../components/polls/DailyPoll';
 import { LastGameLeaders, SeasonLeaders, AllSportLeaders } from '../components/leaderboard/SeasonLeaderboards';
 import type { LiveGame } from '../components/game/LiveGameStatsPanel';
 
-// Main-board Question of the Day draws from every sport, except that from
-// Nov 28 2026 through Jan 28 2027 it is limited to football and basketball
-// (requested by David). The restriction lapses on its own after that date.
-// Module-level so the array identity is stable across renders.
-const QOTD_FOOTBALL_BASKETBALL_ONLY_UNTIL = '2027-01-28';
-const MAIN_QOTD_CATEGORIES =
-  new Date().toISOString().split('T')[0] <= QOTD_FOOTBALL_BASKETBALL_ONLY_UNTIL
-    ? ['football', 'basketball']
-    : ['football', 'basketball', 'baseball', 'lady-vols'];
+// Main-board Question of the Day: men's and women's basketball only, now that
+// football is over (requested by David, Dec 25 2026). DiscussionBoard alternates
+// between the two by day. Module-level so the array identity is stable across renders.
+const MAIN_QOTD_CATEGORIES = ['basketball', 'lady-vols'];
 
 // Calendar-day difference in America/New_York, not raw elapsed hours — a
 // Saturday night game should still count as "recent" through all of the
