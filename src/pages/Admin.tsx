@@ -1874,8 +1874,12 @@ export default function Admin() {
         'home_passing_yards, away_passing_yards, home_turnovers, away_turnovers, ' +
         'home_timeouts_remaining, away_timeouts_remaining'
       )
-      .order('kickoff_time', { ascending: false })
-      .limit(20);
+      // The past week onward, soonest first, plus any older game still live or
+      // unscored. The table holds the whole season, so sorting newest-first here
+      // would fill the list with games months away.
+      .or(`kickoff_time.gte.${new Date(Date.now() - 7 * 86400000).toISOString()},status.in.(live,final)`)
+      .order('kickoff_time', { ascending: true })
+      .limit(40);
     setGames((data ?? []) as unknown as LiveGame[]);
   }
 
