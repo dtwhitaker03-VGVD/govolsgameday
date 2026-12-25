@@ -3,7 +3,9 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 
 // BB GAME SYNC: keeps live_games in step with Tennessee men's and women's basketball's
 // ESPN schedules (sport 'basketball' / 'womens_basketball'), and refreshes betting
-// lines for upcoming games. Runs hourly (pg_cron
+// lines for upcoming games. Also loads the baseball schedule and finals (sport
+// 'baseball') for the homepage's Upcoming Games card; baseball has no predictor,
+// so it gets no lines and nothing scores it. Runs hourly (pg_cron
 // -> invoke_bb_game_sync); cheap and idempotent. Basketball has no CFBD
 // equivalent, so ESPN is the only source here.
 //
@@ -13,12 +15,13 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 // current, records finals, and captures lines.
 
 const LEAGUES = [
-  { sport: "basketball", base: "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball" },
-  { sport: "womens_basketball", base: "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball" },
+  { sport: "basketball", base: "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball", teamId: "2633", groups: "&groups=50", lines: true },
+  { sport: "womens_basketball", base: "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball", teamId: "2633", groups: "&groups=50", lines: true },
+  // ESPN numbers baseball teams separately: Tennessee is 199 there, not 2633.
+  { sport: "baseball", base: "https://site.api.espn.com/apis/site/v2/sports/baseball/college-baseball", teamId: "199", groups: "", lines: false },
 ] as const;
 type League = (typeof LEAGUES)[number];
 const ESPN_HEADERS = { "User-Agent": "Mozilla/5.0 (compatible; GoVolsGameDay/1.0)", Accept: "application/json" };
-const TENNESSEE_ESPN_ID = "2633";
 const LOOKAHEAD_DAYS = 21; // scoreboard scan window only; the team schedule loads the whole season
 const LINE_LOOKAHEAD_MS = 10 * 24 * 60 * 60 * 1000; // ESPN posts totals a few days out; re-checked hourly
 
@@ -49,6 +52,8 @@ interface BbGame {
   startDate: string;
   completed: boolean;
   canceled: boolean;
+  inProgress: boolean;
+  neutralSite: boolean;
   homeTeam: string;
   awayTeam: string;
   homePoints: number | null;
@@ -78,6 +83,8 @@ function parseEvent(e: Json): BbGame | null {
     startDate: new Date(e.date).toISOString(),
     completed: c.status?.type?.completed === true,
     canceled: /CANCEL|POSTPONED/i.test(statusName),
+    inProgress: c.status?.type?.state === "in",
+    neutralSite: c.neutralSite === true,
     homeTeam: home.team?.location ?? "",
     awayTeam: away.team?.location ?? "",
     homePoints: pts(home),
@@ -103,7 +110,7 @@ async function fetchSchedule(league: League): Promise<BbGame[] | null> {
   // seasontype is required: without it ESPN returns only preseason/empty for a new season.
   // 2 = regular season (incl. conference games), 3 = postseason (empty until it's set).
   const scheds = await Promise.all(
-    [2, 3].map((t) => espnGet(`${ESPN_BASE}/teams/${TENNESSEE_ESPN_ID}/schedule?season=${seasonYear}&seasontype=${t}`))
+    [2, 3].map((t) => espnGet(`${ESPN_BASE}/teams/${league.teamId}/schedule?season=${seasonYear}&seasontype=${t}`))
   );
   const fromTeam: BbGame[] = scheds
     .flatMap((sc) => sc?.events ?? [])
@@ -111,14 +118,14 @@ async function fetchSchedule(league: League): Promise<BbGame[] | null> {
     .filter((g: BbGame | null): g is BbGame => !!g);
 
   // ESPN's basketball scoreboard rejects date ranges (HTTP 400), so scan one
-  // day at a time, in parallel. groups=50 is Division I.
+  // day at a time, in parallel. groups=50 is Division I basketball.
   const days: string[] = [];
   for (let i = -2; i <= LOOKAHEAD_DAYS; i++) days.push(ymd(new Date(now.getTime() + i * 86400000)));
-  const boards = await Promise.all(days.map((d) => espnGet(`${ESPN_BASE}/scoreboard?dates=${d}&groups=50&limit=400`)));
+  const boards = await Promise.all(days.map((d) => espnGet(`${ESPN_BASE}/scoreboard?dates=${d}${league.groups}&limit=400`)));
   if (boards.every((b) => b === null) && fromTeam.length === 0) return null;
   const fromBoard: BbGame[] = boards
     .flatMap((b) => b?.events ?? [])
-    .filter((e: Json) => e.competitions?.[0]?.competitors?.some((c: Json) => c.team?.id === TENNESSEE_ESPN_ID))
+    .filter((e: Json) => e.competitions?.[0]?.competitors?.some((c: Json) => c.team?.id === league.teamId))
     .map(parseEvent)
     .filter((g: BbGame | null): g is BbGame => !!g);
 
@@ -134,6 +141,12 @@ async function syncSchedule(supabase: Client, league: League) {
 
   const now = Date.now();
   const relevant = schedule.filter((g) => !g.canceled);
+  if (league.sport === "baseball") {
+    // ESPN gives no venue for college baseball; home games are at Lindsey Nelson.
+    for (const g of relevant) {
+      if (!g.venue && !g.neutralSite && g.homeTeam === "Tennessee") g.venue = "Lindsey Nelson Stadium · Knoxville, TN";
+    }
+  }
   if (relevant.length === 0) return { ok: true as const, created: 0, updated: 0, skipped: 0 };
 
   const { data: existingRows } = await supabase
@@ -174,6 +187,8 @@ async function syncSchedule(supabase: Client, league: League) {
     const update: Record<string, unknown> = { updated_at: new Date().toISOString() };
     if (g.timeValid && st === "pregame") update.kickoff_time = g.startDate;
     if (g.venue) update.venue = g.venue;
+    // Basketball goes live through live-espn-sync-bb; baseball has no live sync.
+    if (league.sport === "baseball" && g.inProgress && st === "pregame") update.status = "live";
     if (g.completed && st !== "final") {
       update.status = "final";
       update.home_score = g.homePoints ?? 0;
@@ -251,7 +266,7 @@ Deno.serve(async (_req: Request) => {
     let ok = true;
     for (const league of LEAGUES) {
       const schedule = await syncSchedule(supabase, league);
-      const lines = await refreshLines(supabase, league);
+      const lines = league.lines ? await refreshLines(supabase, league) : null;
       results[league.sport] = { ...schedule, lines };
       if (!schedule.ok) ok = false;
     }

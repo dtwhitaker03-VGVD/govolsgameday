@@ -1874,6 +1874,8 @@ export default function Admin() {
         'home_passing_yards, away_passing_yards, home_turnovers, away_turnovers, ' +
         'home_timeouts_remaining, away_timeouts_remaining'
       )
+      // These tools only handle sports with a predictor; baseball is schedule-only.
+      .in('sport', ['football', 'basketball', 'womens_basketball'])
       .order('kickoff_time', { ascending: false })
       .limit(20);
     setGames((data ?? []) as unknown as LiveGame[]);

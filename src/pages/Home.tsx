@@ -12,7 +12,7 @@ import { VolNewsWire } from '../components/news/VolNewsWire';
 import { ForumThreadsPanel } from '../components/forums/ForumThreadsPanel';
 import { DailyTrivia } from '../components/trivia/DailyTrivia';
 import { DailyPoll } from '../components/polls/DailyPoll';
-import { LastGameLeaders, SeasonLeadersFootball, AllSportLeaders } from '../components/leaderboard/SeasonLeaderboards';
+import { LastGameLeaders, SeasonLeaders, AllSportLeaders } from '../components/leaderboard/SeasonLeaderboards';
 import type { LiveGame } from '../components/game/LiveGameStatsPanel';
 
 // Main-board Question of the Day draws from every sport, except that from
@@ -160,6 +160,8 @@ export default function Home() {
         'down, distance, yardline, spread_line_tn, total_points_line, ' +
         'lines_provider, lines_captured_at, tn_rushing_tds, tn_receiving_tds, tn_turnovers_forced'
       )
+      // Only the sports with a predictor: baseball rows would eat into the limit.
+      .in('sport', ['football', 'basketball', 'womens_basketball'])
       .in('status', ['pregame', 'live', 'final', 'calculated'])
       // Only recent and upcoming games: pickActiveGame never looks further back than
       // yesterday, and without this floor the season's finished games fill the
@@ -171,7 +173,7 @@ export default function Home() {
         const games = (data as LiveGame[]) ?? [];
         // Football, men's and women's basketball each get their own predictor
         // (shared slot, one tab each); football wins when several are live.
-        setLiveGame(pickActiveGame(games.filter((g) => g.sport !== 'basketball' && g.sport !== 'womens_basketball')));
+        setLiveGame(pickActiveGame(games.filter((g) => g.sport === 'football')));
         setBbGame(pickActiveGame(games.filter((g) => g.sport === 'basketball'), 0));
         setWbbGame(pickActiveGame(games.filter((g) => g.sport === 'womens_basketball'), 0));
       });
@@ -316,7 +318,7 @@ export default function Home() {
       {/* ── Season Leaderboards ────────────────────────────────────────────── */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
         <LastGameLeaders />
-        <SeasonLeadersFootball />
+        <SeasonLeaders sport="basketball" />
         <AllSportLeaders />
       </div>
     </div>

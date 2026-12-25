@@ -5,21 +5,32 @@ import { useNow } from '../../lib/useNow';
 import { teamLogoUrl } from '../../lib/teamLogos';
 import type { LiveGame } from './LiveGameStatsPanel';
 
-type Sport = 'football' | 'basketball' | 'womens_basketball';
-type CardSport = Sport;
+/** Sports with a predictor on the homepage. */
+type PredictorSport = 'football' | 'basketball' | 'womens_basketball';
+type CardSport = PredictorSport | 'baseball';
 
 interface Props {
   /** The game each predictor panel is currently showing; its card jumps to that panel. */
-  shownGameIds: Partial<Record<Sport, string | null>>;
+  shownGameIds: Partial<Record<CardSport, string | null>>;
   /** DOM id of the shared predictor panel. */
   panelId: string;
   /** Switches the panel to this sport before scrolling to it. */
-  onPick: (sport: Sport) => void;
+  onPick: (sport: PredictorSport) => void;
 }
 
-const SPORT_LABEL: Record<CardSport, string> = { football: 'Football', basketball: "Men's Basketball", womens_basketball: "Women's Basketball" };
+const SPORT_LABEL: Record<CardSport, string> = { football: 'Football', basketball: "Men's Basketball", womens_basketball: "Women's Basketball", baseball: 'Baseball' };
 // Both basketball teams play home games in the same arena.
-const VENUE: Record<CardSport, string> = { football: 'Neyland Stadium', basketball: 'Food City Center', womens_basketball: 'Food City Center' };
+// Baseball's venue always comes from the row, since "home" games can be at neutral sites.
+const VENUE: Record<CardSport, string | null> = { football: 'Neyland Stadium', basketball: 'Food City Center', womens_basketball: 'Food City Center', baseball: null };
+
+/**
+ * Card order. A sport only gets a card while it has a game coming up, so one whose
+ * season is over drops off by itself and comes back once its next schedule is synced.
+ */
+const SPORTS: CardSport[] = ['football', 'basketball', 'womens_basketball', 'baseball'];
+// ESPN lists the whole baseball season months ahead; hold its card back until opening
+// week. In season the next game is always closer than this.
+const BASEBALL_LEAD_DAYS = 7;
 
 const etParts = (iso: string) =>
   new Intl.DateTimeFormat('en-US', {
@@ -75,10 +86,18 @@ function TeamBadge({ name, fallbackClass = 'bg-white text-vgd-bg', fallbackText 
 
 const monogram = (name: string) => name.replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || '?';
 
+/** First row of each sport (rows arrive already sorted). */
+function firstPerSport(rows: LiveGame[]): Partial<Record<CardSport, LiveGame>> {
+  return Object.fromEntries(
+    SPORTS.map((sport) => [sport, rows.find((g) => g.sport === sport)]).filter(([, g]) => g)
+  );
+}
+
 export function UpcomingGamesStrip({ shownGameIds, panelId, onPick }: Props) {
-  const [games, setGames] = useState<Partial<Record<Sport, LiveGame>>>({});
+  const [games, setGames] = useState<Partial<Record<CardSport, LiveGame>>>({});
+  const [loading, setLoading] = useState(true);
   // Each sport's most recent finished game, shown above the countdown.
-  const [lastGames, setLastGames] = useState<Partial<Record<Sport, LiveGame>>>({});
+  const [lastGames, setLastGames] = useState<Partial<Record<CardSport, LiveGame>>>({});
 
   useEffect(() => {
     supabase
@@ -88,14 +107,11 @@ export function UpcomingGamesStrip({ shownGameIds, panelId, onPick }: Props) {
       // A game stays on its card while it is live (until it goes final), not just before tip-off.
       .gte('kickoff_time', new Date(Date.now() - 8 * 3600 * 1000).toISOString())
       .order('kickoff_time', { ascending: true })
-      .limit(80)
+      .limit(200)
       .then(({ data }) => {
         const rows = (data as unknown as LiveGame[]) ?? [];
-        setGames({
-          football: rows.find((g) => g.sport !== 'basketball' && g.sport !== 'womens_basketball'),
-          basketball: rows.find((g) => g.sport === 'basketball'),
-          womens_basketball: rows.find((g) => g.sport === 'womens_basketball'),
-        });
+        setGames(firstPerSport(rows));
+        setLoading(false);
       });
   }, []);
 
@@ -105,35 +121,38 @@ export function UpcomingGamesStrip({ shownGameIds, panelId, onPick }: Props) {
       .select('id, sport, home_team, away_team, kickoff_time, status, home_score, away_score')
       .in('status', ['final', 'calculated'])
       .order('kickoff_time', { ascending: false })
-      .limit(60)
+      .limit(100)
       .then(({ data }) => {
         const rows = (data as unknown as LiveGame[]) ?? [];
-        setLastGames({
-          football: rows.find((g) => g.sport !== 'basketball' && g.sport !== 'womens_basketball'),
-          basketball: rows.find((g) => g.sport === 'basketball'),
-          womens_basketball: rows.find((g) => g.sport === 'womens_basketball'),
-        });
+        setLastGames(firstPerSport(rows));
       });
   }, []);
 
-  const jump = (sport: Sport) => {
+  const jump = (sport: PredictorSport) => {
     onPick(sport);
     document.getElementById(panelId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const sports: Sport[] = ['football', 'basketball', 'womens_basketball'];
+  const sports = SPORTS.filter((sport) => {
+    const g = games[sport];
+    return g && (sport !== 'baseball' || daysUntil(g.kickoff_time) <= BASEBALL_LEAD_DAYS);
+  });
+  // Nothing coming up in any sport: no empty section.
+  if (!loading && sports.length === 0) return null;
+  const columns = ['', 'md:grid-cols-2', 'md:grid-cols-3', 'md:grid-cols-2 xl:grid-cols-4'][sports.length - 1] ?? 'md:grid-cols-2';
 
   return (
     <section aria-label="Upcoming games" className="space-y-3">
       <h2 className="text-sm font-extrabold tracking-[0.12em] uppercase text-white">Upcoming Games</h2>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className={`grid grid-cols-1 ${columns} gap-4`}>
+        {loading && [0, 1].map((i) => <div key={i} className="h-[206px] bg-vgd-card border border-white/[0.07] rounded-lg animate-pulse" />)}
         {sports.map((sport) => {
-          const g = games[sport];
-          if (!g) return <PlaceholderCard key={sport} label={SPORT_LABEL[sport]} status="No game scheduled" />;
+          const g = games[sport]!;
           // Only offer the jump when the panel is showing this very game;
           // otherwise (e.g. last night's game still on the panel) it would
           // scroll to picks for a different game.
-          const canPick = shownGameIds[sport] === g.id;
+          // Baseball has no predictor yet.
+          const canPick = sport !== 'baseball' && shownGameIds[sport] === g.id;
           return (
             <GameCard
               key={sport}
@@ -198,6 +217,8 @@ function GameCard({
             <div className="flex items-center gap-2 text-lg font-black text-vgd-orange uppercase tracking-wider">
               <span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse" />Live
             </div>
+          ) : timeKnown && msLeft === 0 ? (
+            <span className="text-lg font-black text-vgd-orange uppercase tracking-wider">Game time</span>
           ) : (
           <div className="flex items-baseline">
             <span className="text-3xl font-black text-vgd-orange leading-none tabular-nums">{days}</span>
@@ -234,22 +255,6 @@ function LastResult({ game }: { game: { home_team: string; away_team: string; ho
       <span className={`font-black ${won ? 'text-green-400' : tn < opp ? 'text-vgd-red' : 'text-white'}`}>{won ? 'W' : tn < opp ? 'L' : 'T'}</span>
       <span className="font-bold text-white tabular-nums">{tn}–{opp}</span>
       <span className="truncate">{home ? 'vs' : 'at'} {name}</span>
-    </div>
-  );
-}
-
-function PlaceholderCard({ label, status }: { label: string; status: string }) {
-  return (
-    <div className="bg-vgd-card border border-white/[0.07] rounded-lg overflow-hidden">
-      <div className="flex items-center justify-between px-3.5 py-2 border-b border-white/[0.07]">
-        <span className="text-[10px] font-bold tracking-[0.12em] uppercase text-white">{label}</span>
-        <span className="text-[10px] font-bold text-vgd-orange">{status}</span>
-      </div>
-      <div className="p-3.5 flex items-center gap-2.5">
-        <TeamBadge name="Tennessee" fallbackClass="bg-vgd-orange text-vgd-bg" fallbackText="UT" />
-        <div className="w-9 h-9 rounded-lg border-2 border-dashed border-white/35 text-white/60 font-black flex items-center justify-center flex-shrink-0">?</div>
-        <span className="text-sm text-white/60">Schedule not connected yet</span>
-      </div>
     </div>
   );
 }

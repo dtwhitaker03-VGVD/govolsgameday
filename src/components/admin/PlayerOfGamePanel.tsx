@@ -42,6 +42,7 @@ export function PlayerOfGamePanel() {
       supabase
         .from('live_games')
         .select('id, sport, home_team, away_team, kickoff_time, home_score, away_score, status')
+        .in('sport', ['football', 'basketball', 'womens_basketball'])
         .in('status', ['final', 'calculated'])
         .order('kickoff_time', { ascending: false })
         .limit(6),
