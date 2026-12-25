@@ -48,8 +48,9 @@ question text itself, not a query.
 - No leading or biased phrasing toward one option
 - Claims in the question/options are factually accurate
 - No duplicate or near-duplicate poll within the 3-day window
-- Appropriate category mix (Football/Basketball/Baseball/Lady Vols per
-  `VGD_Daily_Polls.md`'s original distribution), judged from question content
+- Men's or women's basketball only (David, Dec 25 2026: football is over).
+  Flag any football or baseball poll, and any poll naming an opponent that
+  doesn't match that date's game in `live_games`
 
 ## Authority
 **Read-only on the database.** You never write to `trivia_questions` or
