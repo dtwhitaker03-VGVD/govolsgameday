@@ -174,39 +174,53 @@ export function LastGameLeaders() {
   );
 }
 
-// ─── Season Leaders — Football ────────────────────────────────────────────────
+// ─── Season Leaders (one sport) ───────────────────────────────────────────────
 
-export function SeasonLeadersFootball() {
+// The profiles point columns that make up each sport's season total. Basketball
+// adds men's (points_basketball) and women's (points_lady_vol) together.
+const SEASON_SPORTS = {
+  football: { title: 'FOOTBALL', columns: ['points_football'] },
+  basketball: { title: 'BASKETBALL', columns: ['points_basketball', 'points_lady_vol'] },
+} as const;
+
+/** Homepage season standings; pass whichever sport is in season. */
+export function SeasonLeaders({ sport }: { sport: keyof typeof SEASON_SPORTS }) {
   const [rows, setRows] = useState<SeasonLeaderRow[]>([]);
   const [loading, setLoading] = useState(true);
+  const { title, columns } = SEASON_SPORTS[sport];
 
   useEffect(() => {
     supabase
       .from('profiles')
-      .select('id, username, points_football, hot_streak_active')
-      .order('points_football', { ascending: false })
-      .limit(10)
+      .select('id, username, points_football, points_basketball, points_lady_vol, hot_streak_active')
+      .or(columns.map((c) => `${c}.gt.0`).join(','))
       .then(({ data }) => {
+        type Row = { id: string; username: string; hot_streak_active: boolean }
+          & Record<'points_football' | 'points_basketball' | 'points_lady_vol', number | null>;
         setRows(
-          ((data ?? []) as { id: string; username: string; points_football: number; hot_streak_active: boolean }[])
-            .filter(p => p.points_football > 0)
-            .map(p => ({
+          ((data ?? []) as Row[])
+            .map((p) => ({
               user_id: p.id,
               username: p.username,
-              points: p.points_football,
+              points: columns.reduce((sum, c) => sum + (p[c] ?? 0), 0),
               hot_streak_active: p.hot_streak_active,
             }))
+            .sort((x, y) => y.points - x.points)
+            .slice(0, 10)
         );
         setLoading(false);
       });
-  }, []);
+  }, [columns]);
 
-  const year = new Date().getFullYear();
+  // Seasons are named for the summer they start after: Dec 2026 and Feb 2027 are both 2026-27.
+  const now = new Date();
+  const startYear = now.getMonth() >= 6 ? now.getFullYear() : now.getFullYear() - 1;
+  const season = sport === 'football' ? `${startYear}` : `${startYear}-${String(startYear + 1).slice(2)}`;
 
   return (
     <DashboardCard
-      title="SEASON LEADERS — FOOTBALL"
-      metadataTag={<span className="text-[10px] text-vgd-muted">{year}</span>}
+      title={`SEASON LEADERS — ${title}`}
+      metadataTag={<span className="text-[10px] text-vgd-muted">{season}</span>}
     >
       <div className="p-3 space-y-1.5">
         {loading ? (

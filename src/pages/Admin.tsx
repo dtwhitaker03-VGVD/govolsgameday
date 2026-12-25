@@ -1874,6 +1874,8 @@ export default function Admin() {
         'home_passing_yards, away_passing_yards, home_turnovers, away_turnovers, ' +
         'home_timeouts_remaining, away_timeouts_remaining'
       )
+      // These tools only handle sports with a predictor; baseball is schedule-only.
+      .in('sport', ['football', 'basketball', 'womens_basketball'])
       // The past week onward, soonest first, plus any older game still live or
       // unscored. The table holds the whole season, so sorting newest-first here
       // would fill the list with games months away.
