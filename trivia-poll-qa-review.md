@@ -2270,3 +2270,43 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-12-15 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked 2026-12-15 → 2026-12-18. 12-15, 12-16 and 12-17 were already fixed in earlier runs (PRs #340–#342). For 12-18 I checked 1 poll and 5 trivia questions. I found 5 issues and applied all 5 fixes.
+
+### daily_polls.34968843 — 2026-12-18 / poll — ✅ applied
+- **Before:** "Who deserves recognition as the greatest Vol baseball player ever?" (Helton / Dickey / Moore / Burke)
+- **After:** "The Vols' bowl game is getting close. How are you planning to watch it?" — In person at the bowl site / At a watch party or sports bar / At home on TV with family and friends / Listening to the Vol Network radio call
+- **Why:** David's 10-12 rule says polls must be about current TN football and tied to the upcoming game. The new angle is result-neutral and hasn't been used in the 12-01 → 12-17 bowl polls.
+
+### trivia_questions.7e02b2d4 — 2026-12-18 / slot 2 — ✅ applied
+- **Before:** "Which of these are all Tennessee first-round MLB Draft picks?" Three of the options were throwaways ("Only in the 1960s", "Only one player, ever", "No, none have ever been…").
+- **After:** "In October 2025, Tony Vitello left Tennessee after eight seasons to become manager of which MLB team?" — Cubs / Cardinals / **San Francisco Giants (C)** / Royals
+- **Why:** The options gave the answer away. MLB-draft questions are also saturated in the window (11-23, 11-29, 12-02, 12-06, 12-20, 12-24…). Verified: the Giants hired Vitello on Oct. 30, 2025 (MLB.com, ESPN).
+
+### trivia_questions.291f5030 — 2026-12-18 / slot 3 — ✅ applied
+- **Before:** "Which team drafted Eric Berry…?" (Chiefs)
+- **After:** "Which former Vol is the Dallas Cowboys' all-time leader in career receptions?" — **Jason Witten (A)** / Cordarrelle Patterson / Alvin Kamara / Peerless Price
+- **Why:** This was the fifth "which team drafted X" question in 8 days (12-11, 12-12, 12-13, 12-16 ×2). Eric Berry also appears 12-25 (Thorpe). Verified: Witten passed Michael Irvin in 2012 and holds the franchise record (CBS DFW, ESPN). No Witten questions in ±30 days.
+
+### trivia_questions.dbc127e2 — 2026-12-18 / slot 4 — ✅ applied
+- **Before:** "Which award recognizes the top amateur baseball player…?" The options included "Not applicable" and a self-answering option D.
+- **After:** "Tennessee's first College World Series trip, in 1951, ended with a 3-2 loss in the championship game to which team?" — Texas / USC / Wake Forest / **Oklahoma (D)**
+- **Why:** The question was broken (meta option, answer given away). Verified: Oklahoma beat Tennessee 3-2 in the 1951 CWS final (Wikipedia, utsports.com). No 1951 CWS questions in ±30 days.
+
+### trivia_questions.14b10e31 — 2026-12-18 / slot 5 — ✅ applied
+- **Before:** A broken True/False about men's and women's rosters, with options "Not applicable" / "True" / "share players" / "same team".
+- **After:** "Tennessee men's basketball reached No. 1 in the AP poll for the first time in February 2008 after handing which unbeaten No. 1 team its first loss, 66-62 on the road?" — Kansas / **Memphis (B)** / North Carolina / UCLA
+- **Why:** The True/False was broken and trivially answerable. Verified: Tennessee won 66-62 at Memphis on Feb. 23, 2008 and was voted No. 1 on Feb. 25 (utsports.com, KU Sports/AP).
+
+### Not changed
+- 12-18 slot 1 (checkerboard end zones, Doug Dickey, 1964): accurate, and no duplicate in ±30 days.
+
+### Rejected candidates (dups in window)
+- Dobbs "Passtronaut" (12-19), Lofton 431 threes (12-28), Hyatt Biletnikoff (11-30), Berry Thorpe (12-25), 1939 unscored team (12-01), Third Saturday in October (12-16), Majors 1956 Heisman (too close to 12-17's Shuler Heisman question).
+
+### Flag for future run
+- Still pending: 12-19 poll (basketball) and 12-20 poll (in-state recruit) need bowl tie-ins. Polls on 12-21 through 12-25 are also non-bowl ("best NFL Vol", "best 2010s player", Lindsey Nelson atmosphere, etc.).
+- 12-27 slot 5 (2024 HR record), 1-07 slot 4 (FSU Fiesta error), 1-11 slot 5 (Webb/Sugar error) are still outstanding.
+- 1-13 slot 5 and 1-17 slot 5 look like Yes/No "Has a Tennessee player ever…" formats. Check them for broken options when they come into range.
