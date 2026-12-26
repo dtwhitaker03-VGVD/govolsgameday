@@ -2270,3 +2270,38 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-12-18 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked 2026-12-18 → 2026-12-21. 12-18, 12-19 and 12-20 were already fixed in earlier runs (PRs #344, #345, #346). For 12-21 I checked 1 poll and 5 trivia questions. I found 4 issues and applied all 4 fixes.
+
+### daily_polls.6f4d5423 — 2026-12-21 / poll — ✅ applied
+- **Before:** "Who is the best NFL player to come from Tennessee football?" (Manning / Reggie White / Haynesworth / Witten)
+- **After:** "On bowl game day, when will you start tuning in?" — Hours early for the full pregame coverage / About an hour before kickoff / Right at kickoff / Catching the replay or highlights later
+- **Why:** David's 10-12 rule says polls must be tied to the upcoming game. The new angle is result-neutral and hasn't been used in the 12-01 → 12-20 polls.
+
+### trivia_questions.344285ec — 2026-12-21 / slot 3 — ✅ applied
+- **Before:** "Tennessee's record-setting 2024 national championship offense was built around a philosophy emphasizing which two traits, commonly cited in coverage…?" — Power hitting and elite arms / "Walks only…" / "Bunting and small-ball exclusively" / "Slap-hitting and speed exclusively"
+- **After:** "Which Tennessee defensive tackle won the 2000 Outland Trophy as the nation's top interior lineman?" — Albert Haynesworth / **John Henderson (B)** / Shaun Ellis / Darwin Walker
+- **Why:** The question was opinion-based ("commonly cited") and the wrong options gave themselves away with "only" and "exclusively". It also overlapped the 2024 home-run topic flagged for 12-27. Verified: Henderson won the 2000 Outland, Tennessee's second after Steve DeLong in 1964 (utsports.com, ESPN). All four options were Vols defensive linemen around 2000.
+
+### trivia_questions.0ab76f28 — 2026-12-21 / slot 4 — ✅ applied
+- **Before:** "Which player-coach combination produced Tennessee's historic #1 ranking during the 2018-19 season?" (Grant Williams and Admiral Schofield under Rick Barnes)
+- **After:** "From 1958 until Thompson-Boling Arena opened in 1987, Tennessee basketball played its home games in which building, expanded and renamed in 1966 and demolished in 2014?" — Alumni Memorial Gym / Knoxville Civic Coliseum / **Stokely Athletics Center (C)** / World's Fair Park Arena
+- **Why:** Calling 2018-19 "historic" is misleading: Tennessee's first No. 1 came in Feb. 2008, which is the 12-18 slot 5 question. "Player-coach combination" also made the answer easy to spot (the only option with two players). Grant Williams is over-used. Verified: the Armory-Fieldhouse, renamed Stokely in 1966, was home from 1958 to 1987 and was demolished in 2014 (Volopedia, Wikipedia, ESPN). Alumni Gym was the home *before* 1958, so it is wrong for the stated span.
+
+### trivia_questions.d9f8d303 — 2026-12-21 / slot 5 — ✅ applied
+- **Before:** "Reggie White passed away in which year, prompting tributes across the football world?" — 2008 / 2000 / 1998 / 2004 (D)
+- **After:** "In 1972, which Vol became the first Black player to start at quarterback for an SEC team?" — Tee Martin / Eddie McAshan / Wilbur Hackett / **Condredge Holloway (D)**
+- **Why:** 2004 is correct, but a death-year question isn't much fun for a fan quiz, and Reggie White is over-used in the window. Verified: Holloway started the 1972 opener at Georgia Tech (Volopedia, utsports.com, Wikipedia). McAshan (Georgia Tech, not in the SEC) is a deliberate near-miss distractor.
+
+### Not changed
+- Slot 1 (Vitello took Tennessee back to the CWS in 2021): accurate. 12-18 slot 2 (Vitello to the Giants) covers a different fact.
+- Slot 2 ("The Summitt Stare"): accurate, an easy question, and no duplicate in the window.
+
+### Rejected candidates
+- Lady Vols 1996–98 three-peat (used 12-28).
+
+### Flag for future run
+- Polls 12-22 → 12-25 still need bowl tie-ins.
+- 12-27 slot 5, 1-07 slot 4 and 1-11 slot 5 (plus 1-11 slot 4, which repeats the 1997 SEC Championship Game) are still outstanding.
