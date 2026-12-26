@@ -2270,3 +2270,41 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-12-17 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked 2026-12-17 → 2026-12-20. 12-17, 12-18 and 12-19 were already fixed in earlier runs (PRs #342, #344, #345). For 12-20 I checked 1 poll and 5 trivia questions. I found 6 issues, including 2 factual errors, and applied all 6 fixes.
+
+### daily_polls.37dbbe62 — 2026-12-20 / poll — ✅ applied
+- **Before:** "Who is the best in-state recruit Tennessee has ever landed?" (Manning / Berry / Wilson / Trey Smith)
+- **After:** "Which part of bowl week are you most looking forward to?" — The team's arrival at the bowl site / The Pride of the Southland pep rally and fan fest / The Vol Walk before kickoff / Just getting to kickoff
+- **Why:** David's 10-12 rule says polls must be tied to the upcoming game. The new angle is result-neutral and hasn't been used in the 12-01 → 12-19 polls. (Also, Manning is from New Orleans, so he was never an in-state recruit.)
+
+### trivia_questions.33ff88bf — 2026-12-20 / slot 1 — ✅ applied
+- **Before:** "Which Tennessee pitcher, the first-ever #1 overall MLB Draft pick… later won a World Series with the Royals?" The options were Chicago Cubs / Boston Red Sox / "Luke Hochevar won a World Series with the Kansas City Royals" / "He never won a World Series".
+- **After:** "What is the name of Tennessee baseball's home ballpark in Knoxville?" — Alex Box Stadium / Dudy Noble Field / Hawkins Field / **Lindsey Nelson Stadium (D)**
+- **Why:** The options didn't match the question (two were teams) and the answer was written into option C. Hochevar is also a duplicate (11-23 #1 pick, 12-30 Royals World Series). Replaced with a true easy question; the wrong answers are LSU's, Mississippi State's and Vanderbilt's parks.
+
+### trivia_questions.5a373b18 — 2026-12-20 / slot 2 — ✅ applied (wording only)
+- **Before:** "Which Tennessee running back set an SEC Championship Game record with 127 rushing yards in the 1997 win over Auburn?"
+- **After:** "Which Tennessee running back led the Vols with 127 rushing yards in the 30-29 win over Auburn in the 1997 SEC Championship Game?" (options and answer A, Jamal Lewis, unchanged)
+- **Why:** 127 yards on 31 carries is correct (Auburn box score). The SEC record book lists it as *Tennessee's* title-game high, not an SEC Championship Game record, so "set an SEC Championship Game record" was unsupported.
+
+### trivia_questions.e333530f — 2026-12-20 / slot 3 — ❌ factual error, ✅ applied
+- **Before:** "Which Tennessee position player was a unanimous first-team All-American on the 2024 national championship team…?" The answer was Blake Burke, and the other options were "Only one player in program history…" / "Not applicable" / "No Tennessee player has ever…".
+- **After:** "During the 2024-25 season, Vols point guard Zakai Zeigler broke the SEC single-season record for which stat?" — Steals / **Assists (B)** / Three-pointers made / Free throws made
+- **Why:** The answer was wrong: Christian Moore was the 2024 unanimous All-American, not Burke. Three options also eliminated themselves, and a corrected Moore question would collide with the flagged 12-27 HR question. Verified: Zeigler passed the SEC single-season assists mark during the 2025 Sweet 16 (On3, SI, Rivals).
+
+### trivia_questions.475dcdea — 2026-12-20 / slot 4 — ❌ factual error, ✅ applied
+- **Before:** "Bill Battle… returned to the university decades later as what?" Answer: Athletic Director.
+- **After:** "Bill Battle became Tennessee's head coach in 1970 at just 28 years old. Decades later, he served as athletic director at which school, his alma mater?" — Auburn / **Alabama (B)** / Georgia / Ole Miss
+- **Why:** Battle never returned to Tennessee. He was *Alabama's* AD (2013–2017), his alma mater, where he played under Bear Bryant. Verified with ESPN and AP obituaries (Nov. 2024) and Volopedia.
+
+### trivia_questions.075f38dd — 2026-12-20 / slot 5 — ✅ applied
+- **Before:** "What was Todd Helton's final career home run total across his 17 MLB seasons?" — 369 / 500 / 250 / 150
+- **After:** "In the mid-1970s, Bernard King and which Tennessee teammate formed the famed 'Ernie and Bernie Show'?" — Ernie DiGregorio / Ernie Kent / **Ernie Grunfeld (C)** / Ernie Johnson
+- **Why:** 369 is correct, but the wrong numbers were too far off for a hard question. Helton is also over-used in the window (11-27, 12-01, 12-30, 1-16), so I swapped in a different player. Verified with Volopedia (King/Grunfeld, 1974–77) and ESPN 30 for 30 "Bernie and Ernie". King's HOF question on 12-12 covers a different fact.
+
+### Flag for future run
+- SEC Championship Game questions cluster in the window: 12-20 slot 2, 12-23 slot 3, 1-11 slot 4 (the same 1997 game), 1-12 slot 4 and 1-19 slot 4. Consider replacing 1-11 slot 4 when it comes into range.
+- Polls 12-21 → 12-25 still need bowl tie-ins. 12-27 slot 5, 1-07 slot 4 and 1-11 slot 5 are still outstanding.
