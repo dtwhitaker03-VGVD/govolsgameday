@@ -2270,3 +2270,35 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-12-20 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked 2026-12-20 → 2026-12-23. 12-20, 12-21 and 12-22 were already fixed in earlier runs (PRs #346, #347, #348). For 12-23 I checked 1 poll and 5 trivia questions. I found 4 issues and applied all 4 fixes.
+
+### daily_polls.6d5d1f69 — 2026-12-23 / poll — ✅ applied
+- **Before:** "What is the best atmosphere at Lindsey Nelson Stadium?" (Vanderbilt series / sell-out / Super Regional / SEC clincher)
+- **After:** "Once the bowl game is over, what should be the Vols' top offseason priority?" — Landing help in the transfer portal / Locking in the 2027 recruiting class / Keeping the coaching staff intact / Developing the returning starters
+- **Why:** David's 10-12 rule says polls must be about current TN football and tied to the upcoming game. The new angle is result-neutral and hasn't been used in the 12-01 → 12-22 polls.
+
+### trivia_questions.2f96a5a4 — 2026-12-23 / slot 2 — ✅ applied
+- **Before:** "Tennessee baseball's program win-streak records have largely been set during which recent era?" — "Records are not tracked in college baseball" / The 1930s / The 1960s / The Vitello era (2018-2025)
+- **After:** "In October 2025, who was named Tennessee's 26th head baseball coach, replacing Tony Vitello?" — Kevin Schnall / Dave Serrano / **Josh Elander (C)** / Todd Raleigh
+- **Why:** The old question was vague ("largely", "which era"), had a self-eliminating option, and wasn't checkable. Verified: Elander was named the 26th head coach on Oct. 25, 2025 (utsports.com, ESPN, CBS). Schnall (Coastal Carolina) was the other finalist interviewed, and Frank Anderson (the interim) was left out to avoid ambiguity.
+
+### trivia_questions.4b254252 — 2026-12-23 / slot 4 — ✅ applied
+- **Before:** An NIL-collectives True/False with options "NIL requires no fundraising…" / "No such initiative has ever existed" / "Not applicable" / True.
+- **After:** "In March 2006, which Lady Vol became the first woman to dunk in an NCAA Tournament game?" — Shekinna Stricklen / **Candace Parker (B)** / Tamika Catchings / Glory Johnson
+- **Why:** The True/False was broken (three filler options) and wasn't real trivia. Verified: Parker dunked twice vs Army on Mar. 19, 2006 in a 102-54 win (Volopedia, NPR, AP). Parker's 11-28 question is about her WNBA MVP, a different fact.
+
+### trivia_questions.0b20e941 — 2026-12-23 / slot 5 — ✅ applied
+- **Before:** "The Lady Vols' 8 national championships all came during Pat Summitt's tenure… True or false?" — "Only 2 came during her tenure" / "All championships came after she retired" / True / "Not applicable"
+- **After:** "Which Tennessee forward was named SEC Player of the Year in both 1982 and 1983?" — Bernard King / Allan Houston / Reggie Johnson / **Dale Ellis (D)**
+- **Why:** The True/False was broken, and it repeated 12-13 slot 1 (8 titles, 1987–2008). Verified: Ellis was a two-time SEC POY in 1982 and 1983 (utsports.com, Tennessee Sports HOF, Sports-Reference).
+
+### Not changed
+- Slot 1 (Big Al, Alabama): accurate, an easy question, and no duplicate.
+- Slot 3 (2001 season ended in the Citrus Bowl): accurate (beat Michigan 45-17 on Jan. 1, 2002). 11-27 and 11-30 cover different 2001 facts (the SEC Championship Game loss and the Florida win).
+
+### Flag for future run
+- Polls 12-24 (Lady Vol of the 2010s) and 12-25 (unbreakable record) still need bowl tie-ins.
+- 12-25 slot 2, 12-27 slot 5, 1-07 slot 4, 1-11 slots 4–5, 1-08 slots 4–5 and 1-15 slots 2/5 are still outstanding.
