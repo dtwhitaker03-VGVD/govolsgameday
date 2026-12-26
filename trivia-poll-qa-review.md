@@ -2270,3 +2270,31 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-12-23 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked 2026-12-23 → 2026-12-26. 12-23, 12-24 and 12-25 were already fixed in earlier runs (PRs #350, #351, #353). For 12-26 I checked 1 poll and 5 trivia questions. I found 3 issues and applied all 3 fixes.
+
+### daily_polls.63c91b20 — 2026-12-26 / poll — ✅ applied
+- **Before:** "What is the best Vol basketball game you personally attended?" (Kentucky game / tournament game / rivalry upset / senior night)
+- **After:** "Which play call would get you off your couch in the Vols' bowl game?" — A deep shot down the sideline / A trick play / A fourth-down gamble / A goal-line stand on defense
+- **Why:** David's 10-12 rule says polls must be about TN football and tied to the upcoming game. The new angle is result-neutral and hasn't been used in the 12-01 → 12-25 polls.
+
+### trivia_questions.d24185bc — 2026-12-26 / slot 3 — ✅ applied
+- **Before:** "Tennessee's 2007-08 season, its first ever ranked #1, ended with a Sweet 16 loss to which team?" — "An Elite Eight loss" / "The national championship game" / Louisville / "A first-round loss"
+- **After:** "Tennessee's 2007-08 team, the first in program history to be ranked No. 1, saw its season end with a 79-60 Sweet 16 loss to which team?" — Xavier / Michigan State / **Louisville (C)** / Kansas
+- **Why:** Three options weren't teams, so the answer was obvious. Kept the fact and added the score. Verified: Louisville won 79-60 on Mar. 27, 2008 in Charlotte (utsports.com, SI, AP). 12-18 slot 5 covers the No. 1 ranking itself, so this asks about a different fact.
+
+### trivia_questions.a1b4193b — 2026-12-26 / slot 5 — ✅ applied (options only)
+- **Before:** Options were "The staff has been entirely unchanged since 2015" / "Only walk-ons have served as assistants" / "Barnes has never had any assistants" / Kim English
+- **After:** Rob Lanier / Mike Schwartz / Desmond Oliver / **Kim English (D)** (question unchanged)
+- **Why:** Three options eliminated themselves. The wrong answers are now real Barnes-era assistants; Lanier is a deliberate near-miss, since he left in 2019 to become Georgia State's head coach. Verified: English was a UT assistant 2019–21, then George Mason HC in 2021 and Providence HC in 2023 (ESPN, CBS).
+
+### Not changed
+- Slot 1 (softball at Sherri Parker Lee Stadium): accurate and easy.
+- Slot 2 (Vitello was an Arkansas assistant): accurate. 12-18, 12-21 and 12-23 cover different Vitello facts. Vitello is appearing often, but each question asks something new.
+- Slot 4 (Tony Robinson's 1985 knee injury): accurate. He was hurt vs Alabama at Legion Field (Wikipedia, Rivals).
+
+### Flag for future run
+- 12-27 slots 1/5, 1-01/1-06 slot 3 (duplicate Chavis questions), 1-07 slot 4, 1-11 slots 4–5, 1-08 slots 4–5 and 1-15 slots 2/5 are still outstanding.
+- News note: reports say Tennessee QB Faizon Brandon had season-ending knee surgery after the Vanderbilt game. Worth keeping in mind for any upcoming QB-themed trivia or polls.
