@@ -2270,3 +2270,39 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-12-26 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked 2026-12-26 → 2026-12-29. For 12-29 I checked 1 poll and 5 trivia questions. The polls for 12-26 → 12-29 were also re-checked against the new basketball-only rule. I found 4 trivia issues and applied all 4 fixes. No poll changes were needed.
+
+### ⚠️ Correction to earlier runs: football ended Dec 19
+- `live_games` shows the football season ended with a **25-24 CFP loss to Iowa on Dec. 19**. The bowl-tied polls these runs wrote for 12-20 → 12-28 referred to an upcoming "bowl game" that was never going to happen. The 12-20 → 12-25 polls have already run. The 12-26 → 12-28 polls had already been replaced with basketball polls (David's commit #359/#360, Dec 25) before this run, so nothing live is still wrong.
+- **New rule followed from now on** (`.claude/agents/trivia-poll-qa.md`, #360): polls are men's or women's basketball only, and any opponent a poll names must match that date's game in `live_games`. The 12-29 poll ("The Vols host Norfolk State tonight…") matches the Dec. 29 game (Norfolk State at Tennessee, 7 p.m. ET). ✅
+- Upcoming basketball games: men vs Norfolk State (12-29), women at Texas A&M (12-31, SEC opener).
+
+### trivia_questions.87ecf606 — 2026-12-29 / slot 2 — ✅ applied (options only)
+- **Before:** "Neyland Stadium exclusively" / Lindsey Nelson Stadium / "Not applicable, no such plaza exists" / Thompson-Boling Arena
+- **After:** Neyland Stadium / Lindsey Nelson Stadium / Regal Soccer Stadium / **Thompson-Boling Arena (D)**
+- **Why:** One option was a self-eliminating "Not applicable" and another had the tell word "exclusively". Verified: Pat Summitt Plaza (dedicated Nov. 21, 2013, with an Adickes bronze) sits across from the arena (Volopedia).
+
+### trivia_questions.297e878b — 2026-12-29 / slot 3 — ✅ applied
+- **Before:** "Which two schools joined the SEC in 2024…?" — Texas and Oklahoma / Texas A&M and Missouri / "Florida and Georgia (already members)" / UCLA and USC
+- **After:** "On Dec. 18 in Nashville, the Lady Vols rallied from 14 points down to beat which ranked team 88-86 on a buzzer-beater?" — **Baylor (A)** / UConn / Notre Dame / Iowa State
+- **Why:** Option C gave itself away, and 12-14 slot 1 already printed "Texas and Oklahoma" in its question text. Replaced with a current-season basketball fact, in keeping with the new basketball focus. Verified: an Aaliyah Moore buzzer-beater beat No. 24 Baylor 88-86 at Bridgestone Arena, ending a nine-game skid vs ranked teams (`live_games`, AP via yourvalley.net, EssentiallySports). UConn is a near-miss: Tennessee lost there 86-78 six days earlier.
+
+### trivia_questions.39f03473 — 2026-12-29 / slot 4 — ✅ applied
+- **Before:** "Both Kellie Harper's and Kim Caldwell's introductory press conferences emphasized… True or false?" — "No coach has ever mentioned championships" / "Not applicable" / Yes / "Championships are not a program goal"
+- **After:** "In 2023, Tennessee signed a 10-year naming-rights deal that added which grocery chain's name to Thompson-Boling Arena?" — Kroger / Publix / **Food City (C)** / Ingles
+- **Why:** The True/False was broken and couldn't be checked. Verified: the 10-year, ~$20M deal was announced in Aug. 2023, and the arena is now "Thompson-Boling Arena at Food City Center" (utsports.com, On3, Rivals).
+
+### trivia_questions.2008066e — 2026-12-29 / slot 5 — ✅ applied
+- **Before:** "Peyton Manning was selected with which overall pick in the 1998 NFL Draft?" (1st overall)
+- **After:** "Before John Henderson won it in 2000, Tennessee's only Outland Trophy winner was which middle guard, honored in 1964?" — Doug Atkins / Bob Johnson / Reggie White / **Steve DeLong (D)**
+- **Why:** This was a duplicate: 12-16 slot 5 states "Manning went No. 1 overall" in its question. Being a draft-position fact, it was also too easy for a hard slot. Verified: utsports.com's 2000 Outland release names DeLong (1964) as UT's first winner. Barnes and Knecht ideas were rejected because they're already used 7+ times in the window.
+
+### Not changed
+- Slot 1 (Pride of the Southland Band): accurate and easy. 12-08 slot 1 asks about the band's "T" formation, a different fact.
+
+### Flag for future run
+- Polls must stay basketball-only and match `live_games` opponents. Check 12-30 → 12-31 against the A&M game.
+- 1-01/1-06 slot 3 (duplicate Chavis questions), 1-07 slot 4, 1-11 slots 4–5, 1-08 slots 4–5 and 1-15 slots 2/5 are still outstanding.
