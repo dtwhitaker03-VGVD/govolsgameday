@@ -2270,3 +2270,38 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-12-19 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked 2026-12-19 → 2026-12-22. 12-19, 12-20 and 12-21 were already fixed in earlier runs (PRs #345, #346, #347). For 12-22 I checked 1 poll and 5 trivia questions. I found 4 issues and applied all 4 fixes.
+
+### daily_polls.6da25c65 — 2026-12-22 / poll — ✅ applied
+- **Before:** "Who is the best Vol basketball player of the 2010s?" (Grant Williams / Jarnell Stokes / Tobias Harris / Jordan McRae)
+- **After:** "Which uniform combo do you want the Vols to wear in the bowl game?" — Orange jerseys with white pants / All white / Smokey Grey alternates / Orange on orange
+- **Why:** David's 10-12 rule says polls must be about TN football and the upcoming game. The new angle is result-neutral and hasn't been used in the 12-01 → 12-21 polls. The 1-07 trivia question about the away uniform color covers a different fact.
+
+### trivia_questions.39770b43 — 2026-12-22 / slot 2 — ✅ applied
+- **Before:** "Tennessee and Vanderbilt's baseball rivalry has intensified… True or false?" — True / "Not applicable" / False / "They no longer play each other"
+- **After:** "Tennessee clinched its first baseball national title in June 2024 at which Omaha ballpark, home of the College World Series?" — Rosenblatt Stadium / **Charles Schwab Field (B)** / Werner Park / Lindsey Nelson Stadium
+- **Why:** The True/False was broken (four options, two of them filler) and asked for an opinion rather than a fact. The CWS has been played at Charles Schwab Field (formerly TD Ameritrade Park) since 2011. Rosenblatt, the pre-2011 home, is a deliberate near-miss.
+
+### trivia_questions.fc242e6a — 2026-12-22 / slot 4 — ✅ applied
+- **Before:** The "Million Dollar Band" question had the options "No SEC marching band has ever received recognition" / "Only Tennessee's band…" / Alabama / "Not applicable".
+- **After:** "Which SEC school's marching band is known as the 'Million Dollar Band'?" — Auburn / Ole Miss / **Alabama (C)** / Mississippi State
+- **Why:** Three options eliminated themselves. Kept the fact and used real SEC schools as the wrong answers.
+
+### trivia_questions.c6bafe2a — 2026-12-22 / slot 5 — ✅ applied
+- **Before:** "Tennessee has played Alabama annually in almost every season dating back to roughly which decade?" — The 1920s-30s / "The 1960s only" / "The 2000s only" / The 1980s
+- **After:** "Tennessee played its first intercollegiate football game in November 1891, a 24-0 loss in Chattanooga to which school?" — Vanderbilt / **Sewanee (B)** / Georgia / Maryville
+- **Why:** The question was vague ("almost every", "roughly") and the "only" options gave themselves away. Verified: Sewanee beat UT 24-0 in Chattanooga in Nov. 1891 (Volopedia, Wikipedia, Knoxville History Project).
+
+### Not changed
+- Slot 1 (Pat Summitt, seven-time NCAA Coach of the Year): accurate (UT alumni profile, AP obituary, CBS).
+- Slot 3 (1998 Orange Bowl, Nebraska 42-17): accurate, and no duplicate of that game in the window.
+
+### Rejected candidates
+- Fuad Reveiz's 60-yard FG: sources disagree on whether it's an outright SEC record or a tie.
+
+### Flag for future run
+- Polls 12-23 (Lindsey Nelson atmosphere), 12-24 (Lady Vol of the 2010s) and 12-25 (unbreakable record) still need bowl tie-ins.
+- 12-27 slot 5, 1-07 slot 4, 1-11 slots 4–5 and the vague 12-23/12-25/1-08/1-15 questions are still outstanding.
