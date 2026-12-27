@@ -2270,3 +2270,40 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-12-27 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked 2026-12-27 → 2026-12-30. The 12-27 → 12-29 polls (basketball, per #360) and the 12-27 → 12-29 trivia were already reviewed in earlier runs, and they still pass. For 12-30 I checked 1 poll and 5 trivia questions. I found 5 issues, including 1 factual error, and applied all 5 fixes.
+
+### daily_polls.b5d41423 — 2026-12-30 / poll — ✅ applied
+- **Before:** "Who is the greatest Lady Vol athlete across any sport?" — Holdsclaw (basketball) / Parker (basketball) / Catchings (basketball) / Pat Summitt (coaching)
+- **After:** "The Lady Vols open SEC play at Texas A&M tomorrow. What's the key to starting 1-0?" — Forcing turnovers with the press / Winning the rebounding battle / Getting hot from three / Staying out of foul trouble
+- **Why:** The question said "any sport", but every option was basketball, and Summitt is a coach rather than an athlete. Per the #360 rule, polls should be basketball and, where possible, tied to the next game. `live_games` has Texas A&M vs Tennessee (women) on 12-31, so the opponent matches. The poll is result-neutral.
+
+### trivia_questions.1d464701 — 2026-12-30 / slot 1 — ✅ applied (option C only)
+- **Before:** C = "Backup and briefly starting quarterback"
+- **After:** C = "Quarterback"
+- **Why:** The long, oddly specific option gave the answer away against one-word wrong answers. The fact (Helton was the backup QB who started in 1994 before his injury opened the door for Manning) is unchanged.
+
+### trivia_questions.7261d069 — 2026-12-30 / slot 2 — ❌ factual error, ✅ applied
+- **Before:** "Which two Tennessee guards anchored the backcourt during the Cuonzo Martin era (2011-2014)?" — answer "Trae Golden and Antonio Barton"
+- **After:** "Pat Summitt's Lady Vols won their final two national championships back-to-back in which seasons?" — 2003 and 2004 / **2007 and 2008 (B)** / 1989 and 1990 / 2010 and 2011
+- **Why:** Golden (2010–13) and Barton (a 2013-14 transfer) never played together, so the "pair" was wrong. Cuonzo Martin also already appears on 12-08 and as the answer on 1-08. The Lady Vols titles in 2007 and 2008 are well documented. 12-13 slot 1 says "8 titles 1987–2008", which is a different fact.
+
+### trivia_questions.5d6caf73 — 2026-12-30 / slot 4 — ✅ applied
+- **Before:** "Tennessee's career passing yardage record has stood since the 1990s. Which quarterback holds it?" (Manning)
+- **After:** "Peyton Manning holds Tennessee's career passing yards record. Which quarterback ranks second on that list?" — Erik Ainge / Tee Martin / **Casey Clausen (C)** / Joshua Dobbs
+- **Why:** The old question was far too easy for a hard slot, and it repeats 1-22 slot 1 (Manning, 11,201). Verified: Clausen ranks second with 9,707 passing yards (Yahoo/Knoxville News Sentinel, All For Tennessee).
+
+### trivia_questions.6a51bf15 — 2026-12-30 / slot 5 — ✅ applied
+- **Before:** "Has Lady Vols attendance generally trended downward at some points since Pat Summitt's departure…?" — "only ever increased, every single year" / "Yes, this general pattern…" / "Not applicable" / "identical every single season since 1974"
+- **After:** "In March 2026, Rick Barnes' Vols earned their eighth straight NCAA Tournament bid. What seed did they receive?" — No. 2 / No. 4 / **No. 6 (C)** / No. 8
+- **Why:** The question was vague and opinion-based, with three absurd options. Verified: utsports.com, Mar. 15, 2026, "Vols Seeded Sixth, Garner Eighth Straight NCAA Tournament Bid". I avoided the 1967 first-NCAA-bid idea because 1-01 and 1-23 already cover it.
+
+### Not changed
+- Slot 3 (Hochevar, 2015 World Series with the Royals): accurate.
+
+### Flag for future run
+- 1-22 slot 1 (Manning holds the career passing record) now repeats fact text from 12-30 slot 4. Consider replacing it when it comes into range.
+- Polls 12-31 onward must stay basketball and match `live_games` (12-31 women at Texas A&M).
+- 1-01/1-06 slot 3 (duplicate Chavis questions), 1-07 slot 4, 1-11 slots 4–5, 1-08 slots 4–5 and 1-15 slots 2/5 are still outstanding.
