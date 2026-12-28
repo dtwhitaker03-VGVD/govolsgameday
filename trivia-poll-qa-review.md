@@ -2270,3 +2270,38 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-12-28 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked 2026-12-28 → 2026-12-31. For 12-31 I checked 1 poll and 5 trivia questions, and I re-checked the 12-28 → 12-30 polls against the basketball-only rule (#360) and `live_games` (men vs Norfolk State 12-29, women at Texas A&M 12-31). I found 5 issues, including 1 factual error, and applied all 5 fixes.
+
+### daily_polls.b5d41423 — 2026-12-30 / poll — ✅ applied (changed again)
+- **Before (set by the 12-27 run):** "The Lady Vols open SEC play at Texas A&M tomorrow. What's the key to starting 1-0?"
+- **After:** "The men wrapped up non-conference play vs. Norfolk State. What's the biggest question heading into SEC play?" — Who steps up as the go-to scorer / Three-point consistency / Rebounding against bigger SEC frontcourts / Free-throw shooting in close games
+- **Why:** The 12-31 poll ("The Lady Vols close out the year at Texas A&M. What wins it?") covers the same game with nearly the same options, so two days in a row would repeat. 12-30 now looks back at the previous game (men vs Norfolk State, 12-29 in `live_games`) and is result-neutral.
+
+### 2026-12-31 poll — not changed
+- "The Lady Vols close out the year at Texas A&M. What wins it?" is basketball, and the opponent matches `live_games` (Texas A&M vs Tennessee women, 12-31). ✅
+
+### trivia_questions.1099acd0 — 2026-12-31 / slot 1 — ❌ factual error, ✅ applied
+- **Before:** "Which Tennessee baseball coach led the program's best pre-Vitello national rankings, during a decades-long stretch without a College World Series berth?" (Delmonico)
+- **After:** "Tennessee's live mascot, Smokey, is which breed of dog?" — Bloodhound / **Bluetick Coonhound (B)** / Beagle / Redbone Coonhound
+- **Why:** The premise was false. Delmonico's teams made the CWS (Vitello's 2021 trip was "the first since 2005", per 12-21 slot 1). The question was also vague, and Delmonico repeats 12-19. The Smokey breed question isn't in the ±30-day window (the 11-24 one was 37 days ago).
+
+### trivia_questions.5f4f9c5d — 2026-12-31 / slot 4 — ✅ applied (wording only)
+- **Before:** "Which Tennessee track and field venue hosted the program's outdoor meets, seating 7,500, before recent renovations?"
+- **After:** "What is the home venue of Tennessee's outdoor track and field teams, opened in 1966?" (options and answer C unchanged)
+- **Why:** "Before recent renovations" implied the venue isn't the home anymore, but it still is. Verified: Tom Black Track at LaPorte Stadium opened in 1966 and got the Boyd Family center in its 2018 renovation (utsports.com, Volopedia, Wikipedia).
+
+### trivia_questions.4587fd03 — 2026-12-31 / slot 5 — ✅ applied
+- **Before:** "Tennessee's all-time series record against Vanderbilt heavily favors the Volunteers. Roughly how lopsided is it?" — "exactly even" / "Vanderbilt leads" / "never played" / "significant historical advantage"
+- **After:** "Johnny Majors finished second in the 1956 Heisman Trophy voting, the closest race in the award's first two decades. Who won it?" — **Paul Hornung (A)** / Jim Brown / John Brodie / Tommy McDonald
+- **Why:** The question was vague, and its options eliminated themselves. Verified: Hornung 1,066 points to Majors 994, and Jim Brown finished 5th (Saturday Down South, Honolulu Advertiser/AP). "Notre Dame" was removed from the draft wording because only one option played there. The format is close to 12-17's Shuler/Ward question, but it's two weeks apart and asks about a different player and year.
+
+### Not changed
+- Slot 2 (Fulmer, 1998 SEC title): accurate and easy.
+- Slot 3 (2022-23 Vols reached the Sweet 16): accurate. They lost to Florida Atlantic in the 2023 Sweet 16.
+
+### Flag for future run
+- 1-01/1-06 slot 3 (duplicate Chavis questions), 1-07 slot 4, 1-11 slots 4–5, 1-08 slots 4–5, 1-15 slots 2/5 and 1-22 slot 1 are still outstanding.
+- Polls on 1-01 onward must stay basketball and match `live_games`.
