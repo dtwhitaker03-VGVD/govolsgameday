@@ -2270,3 +2270,29 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-12-29 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked 2026-12-29 → 2027-01-01. The 12-29 → 12-31 polls and trivia were already reviewed in earlier runs (PRs #361–#363), and they still match `live_games` (men vs Norfolk State 12-29, women at Texas A&M 12-31). For 1-01 I checked 1 poll and 5 trivia questions. I found 2 issues, including 1 factual error, and applied both fixes.
+
+### 2027-01-01 poll — not changed
+- "Happy New Year! What is your top 2027 wish for Tennessee basketball?" is basketball-only per #360 and names no opponent. ✅
+
+### trivia_questions.b7b3885f — 2027-01-01 / slot 1 — ✅ applied (wording only)
+- **Before:** "Which SEC school's mascot is a bulldog, a common point of comparison/confusion with other conference mascots?"
+- **After:** "Which SEC school's live mascot is a bulldog named Uga?" (options and answer B, Georgia, unchanged)
+- **Why:** The old wording had meta commentary ("comparison/confusion"), and "a bulldog" alone is ambiguous in the SEC because Mississippi State are also the Bulldogs. Naming Uga makes the answer unique.
+
+### trivia_questions.2fbae0de — 2027-01-01 / slot 3 — ❌ factual error, ✅ applied
+- **Before:** "Which Tennessee defensive coordinator built dominant units in the late 1990s and later became LSU's head coach?" — **John Chavis** / Kevin Steele / Monte Kiffin / Chuck Amato
+- **After:** "In March 2025, Zakai Zeigler became Tennessee's career assists leader, passing which former Vols guard's record of 715?" — Chris Lofton / Bobby Maze / **Johnny Darden (C)** / Jordan Bone
+- **Why:** Chavis was LSU's *defensive coordinator* (2009–14) and never its head coach (Wikipedia, lsusports.net), so the premise was false. It was also the duplicate of 1-06 slot 3 (also Chavis, 1998 DC) flagged in earlier runs, so 1-06 can now stay. Verified: Zeigler passed Darden's 715 during the 2025 NCAA Tournament (On3, Rivals). 12-20 slot 3 asks about the SEC single-season assists record, a different fact.
+
+### Not changed
+- Slot 2 (Warlick played under Summitt): accurate and easy.
+- Slot 4 (Chris Lofton, star of the 2007-08 No. 1 team): accurate. 12-18 and 12-26 ask about the ranking and the Sweet 16 loss, which are different facts.
+- Slot 5 (Doug Dickey's 1967 SEC title): accurate. Tennessee won SEC titles in 1967 and 1969 under Dickey.
+
+### Flag for future run
+- Upcoming games in `live_games`: men vs Vanderbilt (1-02, 8 p.m. ET) and women vs Ole Miss (1-03). The 1-02 and 1-03 polls should match these.
+- 1-07 slot 4, 1-11 slots 4–5, 1-08 slots 4–5, 1-15 slots 2/5 and 1-22 slot 1 are still outstanding. The 1-01/1-06 Chavis duplicate is resolved.
