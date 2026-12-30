@@ -8,6 +8,7 @@ import type { LiveGame } from '../game/LiveGameStatsPanel';
 // guess Tennessee's numbers until the next one — points, 3s, 2s, turnovers
 // forced, fouls. Each guess scores 50 minus 10 per miss. The server
 // (live-espn-sync-bb) opens a window at each break and locks it when play resumes.
+// The first window opens 10 minutes before the scheduled tip and locks at tip-off.
 
 interface Win {
   id: string;
@@ -199,10 +200,10 @@ export function BasketballLivePrediction({ game }: { game: LiveGame }) {
           <>
             <div className="text-center leading-snug">
               <p className="text-[10px] text-white/70">
-                Tennessee from now until {quarters ? 'the end of the quarter' : 'the next TV timeout'} · 50 pts each: −10 per miss on points, −20 per miss on the rest
+                Tennessee from {game.status === 'pregame' ? 'tip-off' : 'now'} until {quarters ? 'the end of the quarter' : 'the next TV timeout'} · 50 pts each: −10 per miss on points, −20 per miss on the rest
               </p>
               <p className={`text-xs font-bold ${canPick ? 'text-vgd-orange' : 'text-vgd-red'}`}>
-                {canPick ? `Locks when play resumes · ${Math.ceil(msLeft / 1000)}s max` : 'Locked — stretch in progress'}
+                {canPick ? game.status === 'pregame' ? 'Locks at tip-off' : `Locks when play resumes · ${Math.ceil(msLeft / 1000)}s max` : 'Locked — stretch in progress'}
               </p>
             </div>
             {/* Two columns of steppers from sm up keeps the card short enough that the
@@ -242,7 +243,7 @@ export function BasketballLivePrediction({ game }: { game: LiveGame }) {
           </>
         ) : (
           <p className="text-xs text-center text-white/70 py-2">
-            {current ? (quarters ? 'Next window opens at the next quarter break.' : 'Next window opens at the next TV timeout.') : 'First window opens at tip-off.'}
+            {game.status === 'pregame' ? 'First window is about to open.' : quarters ? 'Next window opens at the next quarter break.' : 'Next window opens at the next TV timeout.'}
           </p>
         )}
         {error && <p className="text-xs text-center text-vgd-red">{error}</p>}
