@@ -13,6 +13,10 @@ import { type BbPlay, type Boundary, type PlanMode, isTerminal, planBoundaries, 
 // after the timeout appears (or at its fallback lock time). It settles on the score
 // at the next boundary. Windows are matched to boundaries by play id, so a timeout ESPN
 // logs late (it has inserted one minutes after later ones) can't shift the others.
+// The tip-off window is the exception: ESPN often reports a game as started only after the
+// first basket, which left seconds (or no time at all) to pick. So it opens TIPOFF_OPEN_MS
+// before the scheduled tip, when pregame picks lock, with TIPOFF_PLAY_ID in place of a play
+// id. It locks as soon as ESPN says the game is on and takes the real first play's id then.
 // Because a score can be corrected, a stretch is only settled after ESPN
 // has reported the same end score on two polls at least CONFIRM_SECONDS apart
 // (the final stretch settles straight away once the game is over).
@@ -37,6 +41,9 @@ const ESPN_SUMMARY: Record<string, string> = {
 const CONFIRM_SECONDS = 30;
 const TIMEOUT_LOCK_SECONDS = 150; // fallback; the first live play after the timeout locks it sooner
 const START_LOCK_SECONDS = 120;
+const TIPOFF_PLAY_ID = "tipoff"; // start_play_id of a tip-off window opened before ESPN has any plays
+const TIPOFF_OPEN_MS = 10 * 60 * 1000; // same moment pregame picks lock (LOCK_BEFORE_TIP_MS on the site)
+const TIPOFF_LOCK_SECONDS = 4 * 60 * 60; // fallback only, long enough for a delayed tip; the start of the game locks it
 const HALFTIME_LOCK_SECONDS = 1500;
 const FAST_POLL_SECONDS = 5; // crunch-time re-poll interval inside one cron run
 const FAST_POLL_BUDGET_MS = 11_000; // stop re-polling before the next 15-second cron run starts
@@ -67,6 +74,7 @@ interface GameRow {
   sport: string;
   home_team: string;
   away_team: string;
+  kickoff_time: string;
   status: string;
   manual_control: boolean;
   bb_stats?: Json;
@@ -132,13 +140,23 @@ async function syncGame(supabase: SupabaseClient, game: GameRow) {
   }
 
   const state: string = comp.status.type.state; // 'pre' | 'in' | 'post'
-  if (state === "pre") return { game_id: game.id, ok: true, skipped: "not started yet" };
+  const mode: PlanMode = game.sport === "womens_basketball" ? "quarter" : "stretch";
+  if (state === "pre") {
+    if (game.manual_control || game.status !== "pregame" || new Date(game.kickoff_time).getTime() - Date.now() > TIPOFF_OPEN_MS) {
+      return { game_id: game.id, ok: true, skipped: "not started yet" };
+    }
+    // Does nothing when window 1 already exists.
+    const { error } = await supabase.rpc("open_live_window", {
+      p_game_id: game.id, p_window_number: 1, p_start_play_id: TIPOFF_PLAY_ID, p_period: 1,
+      p_clock: mode === "quarter" ? "10:00" : "20:00", p_home_score: 0, p_away_score: 0, p_lock_seconds: TIPOFF_LOCK_SECONDS,
+    });
+    return { game_id: game.id, ok: true, skipped: "not started yet, tip-off window open", errors: error ? [`open tip-off: ${error.message}`] : [] };
+  }
 
   const homeScore = toInt(home.score) ?? 0;
   const awayScore = toInt(away.score) ?? 0;
   const over = state === "post" && comp.status.type.completed === true;
   const plays: BbPlay[] = d.plays ?? [];
-  const mode: PlanMode = game.sport === "womens_basketball" ? "quarter" : "stretch";
   const boundaries = planBoundaries(plays, mode);
   const tnTeamId: string = game.home_team === "Tennessee" ? home.team.id : away.team.id;
 
@@ -150,6 +168,33 @@ async function syncGame(supabase: SupabaseClient, game: GameRow) {
   // counter (next = highest + 1).
   let opened = 0, locked = 0, settled = 0, confirming = 0;
   const errors: string[] = [];
+
+  // The tip-off window opened before the game: picks close now that it is on, and once ESPN
+  // lists plays the window belongs to the first one like any other.
+  if (!game.manual_control) {
+    const { data: tip, error: tipErr } = await supabase
+      .from("live_windows")
+      .select("window_number, window_locked_at")
+      .eq("game_id", game.id).eq("start_play_id", TIPOFF_PLAY_ID).eq("status", "open")
+      .maybeSingle();
+    if (tipErr) errors.push(`tip-off window: ${tipErr.message}`);
+    if (tip) {
+      if (new Date(tip.window_locked_at).getTime() > Date.now()) {
+        const { error } = await supabase.rpc("lock_live_window", { p_game_id: game.id, p_window_number: tip.window_number });
+        if (error) errors.push(`lock tip-off: ${error.message}`);
+        else locked++;
+      }
+      if (boundaries.length > 0) {
+        const { error } = await supabase.from("live_windows").update({ start_play_id: boundaries[0].playId })
+          .eq("game_id", game.id).eq("window_number", tip.window_number);
+        if (error) errors.push(`adopt tip-off: ${error.message}`);
+      } else if (over) {
+        // ESPN never listed any plays: the stretch can't be scored, and leaving it open would block finalizing.
+        const { error } = await supabase.rpc("void_live_window", { p_game_id: game.id, p_window_number: tip.window_number });
+        if (error) errors.push(`void tip-off: ${error.message}`);
+      }
+    }
+  }
 
   if (!game.manual_control && boundaries.length > 0) {
     const { data: winRows } = await supabase
@@ -358,7 +403,7 @@ Deno.serve(async (req: Request) => {
   const since = new Date(Date.now() - FINAL_LOOKBACK_MS).toISOString();
   const { data: games, error } = await supabase
     .from("live_games")
-    .select("id, cfbd_game_id, sport, home_team, away_team, status, manual_control, bb_stats")
+    .select("id, cfbd_game_id, sport, home_team, away_team, kickoff_time, status, manual_control, bb_stats")
     .in("sport", ["basketball", "womens_basketball"])
     .or(`status.eq.live,and(status.eq.pregame,kickoff_time.lte.${soon}),and(status.eq.final,kickoff_time.gte.${since})`);
   if (error) return json({ error: error.message }, 500);
@@ -374,7 +419,7 @@ Deno.serve(async (req: Request) => {
     await new Promise((r) => setTimeout(r, FAST_POLL_SECONDS * 1000));
     const { data: rows } = await supabase
       .from("live_games")
-      .select("id, cfbd_game_id, sport, home_team, away_team, status, manual_control, bb_stats")
+      .select("id, cfbd_game_id, sport, home_team, away_team, kickoff_time, status, manual_control, bb_stats")
       .in("id", fast);
     const next: string[] = [];
     for (const game of (rows ?? []) as GameRow[]) {

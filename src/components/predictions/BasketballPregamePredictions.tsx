@@ -10,7 +10,7 @@ import { BasketballStretchSummary } from './BasketballStretchSummary';
 // game_props, pregame_prop_picks) but its own RPC and no yardage guesses.
 // Picks lock 10 minutes before tip (enforced by submit_pregame_prediction_bb).
 
-const LOCK_BEFORE_TIP_MS = 10 * 60 * 1000;
+export const LOCK_BEFORE_TIP_MS = 10 * 60 * 1000;
 
 interface Pick {
   predicted_winner: 'home' | 'away';

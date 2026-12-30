@@ -4,7 +4,7 @@ import { DiscussionBoard } from '../components/chat/DiscussionBoard';
 import { PreGamePredictions } from '../components/predictions/PreGamePredictions';
 import { LiveDrivePrediction } from '../components/predictions/LiveDrivePrediction';
 import { GameLeaderboard } from '../components/predictions/GameLeaderboard';
-import { BasketballPregamePredictions } from '../components/predictions/BasketballPregamePredictions';
+import { BasketballPregamePredictions, LOCK_BEFORE_TIP_MS } from '../components/predictions/BasketballPregamePredictions';
 import { BasketballLivePrediction } from '../components/predictions/BasketballLivePrediction';
 import { UpcomingGamesStrip } from '../components/game/UpcomingGamesStrip';
 import { VideoGrid } from '../components/video/VideoGrid';
@@ -13,6 +13,7 @@ import { ForumThreadsPanel } from '../components/forums/ForumThreadsPanel';
 import { DailyTrivia } from '../components/trivia/DailyTrivia';
 import { DailyPoll } from '../components/polls/DailyPoll';
 import { LastGameLeaders, SeasonLeaders, AllSportLeaders } from '../components/leaderboard/SeasonLeaderboards';
+import { useNow } from '../lib/useNow';
 import type { LiveGame } from '../components/game/LiveGameStatsPanel';
 
 // Main-board Question of the Day: men's and women's basketball only, now that
@@ -86,9 +87,15 @@ function pickActiveGame(games: LiveGame[], holdDays = 1): LiveGame | null {
 
 type PredictorSport = 'football' | 'basketball' | 'womens_basketball';
 
-/** The basketball predictor itself: pregame picks, live stretches, or the post-game summary. */
+/**
+ * The basketball predictor itself: pregame picks, live stretches, or the post-game summary.
+ * The live predictor takes over when pregame picks lock, because that is when the tip-off
+ * window opens (live-espn-sync-bb).
+ */
 function BasketballMain({ game }: { game: LiveGame }) {
-  return game.status === 'live' ? <BasketballLivePrediction game={game} /> : <BasketballPregamePredictions game={game} />;
+  const now = useNow();
+  const tippingOff = game.status === 'pregame' && now >= new Date(game.kickoff_time).getTime() - LOCK_BEFORE_TIP_MS;
+  return game.status === 'live' || tippingOff ? <BasketballLivePrediction game={game} /> : <BasketballPregamePredictions game={game} />;
 }
 
 /** Basketball tab body: picks alone before tip (the scoreboard is empty then), picks/live + leaderboard after. */
