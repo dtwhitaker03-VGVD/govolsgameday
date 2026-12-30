@@ -2270,3 +2270,37 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-12-30 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked 2026-12-30 → 2027-01-02. The 12-30 → 1-01 polls and trivia were already reviewed in earlier runs, and they still match `live_games` (the men beat Norfolk State 80-62 on 12-29; women at Texas A&M 12-31). For 1-02 I checked 1 poll and 5 trivia questions. I found 4 issues and applied all 4 fixes.
+
+### 2027-01-02 poll — not changed
+- "The Vols host Vanderbilt today. What is the best part of the in-state rivalry?" is basketball and matches `live_games` (Tennessee vs Vanderbilt men, 1-02 at 8 p.m. ET). ✅
+
+### trivia_questions.efd247ad — 2027-01-02 / slot 2 — ✅ applied
+- **Before:** "Neyland Stadium's 101,915-seat capacity ranks it where among U.S. college football stadiums?" — "Smallest in the SEC" / "Outside the top 50" / 6th largest / "Exactly 50,000"
+- **After:** "Neyland Stadium's official seating capacity is closest to which figure?" — 82,000 / 92,000 / **102,000 (C)** / 112,000
+- **Why:** Three options gave themselves away ("Exactly 50,000" isn't even a rank). The exact rank (6th) changes from year to year and source to source, so I couldn't verify a stable rank. Asking for the nearest capacity figure (101,915) is unambiguous. A first draft ("seats more than how many?") was dropped because 70k and 85k would also have been correct. 1-15 slot 5 asks about Neyland's historical peak capacity, a different fact.
+
+### trivia_questions.f5e6ff8c — 2027-01-02 / slot 3 — ✅ applied
+- **Before:** "Has Lady Vols basketball's home attendance at Thompson-Boling Arena historically ranked among the best in the nation…?" — Yes / "Exactly average every year" / "Not applicable, no fans attend" / "Among the worst in Division I"
+- **After:** "The Vols open SEC play against Vanderbilt. What is the name of the Commodores' home arena, famous for its benches along the baselines?" — Rupp Arena / Coleman Coliseum / Stegeman Coliseum / **Memorial Gymnasium (D)**
+- **Why:** The old question was opinion-based with absurd options. The replacement ties to the day's Vanderbilt game. Memorial Gym's baseline benches are well known, and the wrong answers are other SEC arenas (Kentucky, Alabama, Georgia).
+
+### trivia_questions.11307d98 — 2027-01-02 / slot 4 — ✅ applied (options only)
+- **Before:** "Todd Helton's total remains unchanged and unbeaten" / Blake Burke / "No Tennessee player has ever hit a home run" / "Not applicable"
+- **After:** Christian Moore / **Blake Burke (B)** / Billy Amick / Dylan Dreiling (question unchanged)
+- **Why:** Three options eliminated themselves. Verified: Burke's 41st homer (Apr. 6, 2024, vs Auburn) passed Lipcius's 40 (On3, Rivals, Chattanooga Times Free Press). Moore is a deliberate near-miss, since he later tied Burke at 44.
+
+### trivia_questions.5e33f94b — 2027-01-02 / slot 5 — ✅ applied
+- **Before:** "The Lady Vols program has produced a substantial number of WNBA All-Stars… True or false?" — "Zero" / "Exactly one" / "Every single Lady Vol…" / True
+- **After:** "Former Lady Vol Tamika Catchings won her only WNBA regular-season MVP award with the Indiana Fever in which year?" — 2006 / 2009 / **2011 (C)** / 2014
+- **Why:** The True/False was broken (absolute-word options). Verified: Catchings was named 2011 WNBA MVP on Sept. 22, 2011 (wnba.com, AP, utsports.com). 12-13 asks about Catchings's draft team, and 1-30/1-31 are about Candace Parker's MVPs, so these are different facts.
+
+### Not changed
+- Slot 1 (Bruce Pearl, fired in 2011): accurate. 1-08 asks who replaced Pearl, a different fact.
+
+### Flag for future run
+- 1-03 poll should match women vs Ole Miss (1-03).
+- 1-07 slot 4, 1-11 slots 4–5, 1-08 slots 4–5, 1-15 slots 2/5 and 1-22 slot 1 are still outstanding.
