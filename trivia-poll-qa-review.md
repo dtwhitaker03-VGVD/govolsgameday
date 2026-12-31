@@ -2270,3 +2270,36 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2026-12-31 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked polls 12-31 → 1-03 (4) and trivia for 1-03 (5). 12-31, 1-01 and 1-02 polls are basketball and match `live_games` (women at Texas A&M 12-31, men vs Vanderbilt 1-02). Issues found: 5, all fixed.
+
+### daily_polls.87397b37 — 2027-01-03 — ✅ applied
+- Before: "Which position do you think matters most for Tennessee's success this year?" (generic, no opponent)
+- After: "The Lady Vols host Ole Miss today. What decides it?" — Slowing Ole Miss's guards / Winning the boards / Hitting threes / The Food City Center crowd
+- Why: poll must tie to that date's game (women vs Ole Miss, 1-03, per `live_games`).
+
+### trivia_questions.2573b3bf — 2027-01-03 / slot 1 — ✅ applied
+- Before: Vescovi from Uruguay (Zeigler named in the question and also an option)
+- After: "The Lady Vols host Ole Miss today. What is Ole Miss's athletic nickname?" Bulldogs / **Rebels** / Tigers / Commodores — category SEC Knowledge
+- Why: duplicate of 12-25 slot 1 (Vescovi's country) and a self-eliminating option.
+
+### trivia_questions.eaded983 — 2027-01-03 / slot 2 — ✅ applied
+- Category Vol Football History → General Vol Athletics ("Vol Nation" is not football-specific).
+
+### trivia_questions.1a96d109 — 2027-01-03 / slot 3 — ✅ applied
+- Before: SEC rival series edge, with "Tennessee has never lost to any SEC school" and "Not applicable" options
+- After: "Other than Tennessee, which current SEC school has won the most NCAA women's basketball national championships?" LSU / Texas A&M / **South Carolina** / Georgia
+- Why: broken options. South Carolina won 2017, 2022 and 2024 (3); LSU (2023) and Texas A&M (2011) have one each. The Alabama streak was not used because it's already on 1-15.
+
+### trivia_questions.9c8bf01c — 2027-01-03 / slot 5 — ✅ applied
+- Before: broken True/False on SEC Olympic gold medalists ("Not applicable", "Zero")
+- After: "Bridgette Gordon was Most Outstanding Player as the Lady Vols won the 1989 NCAA title 76-60 over which SEC rival?" **Auburn** / Georgia / LSU / Ole Miss
+- Why: unverifiable claim and broken options. Verified: April 2, 1989, Tacoma Dome, Tennessee 76, Auburn 60, Gordon MOP.
+
+### Not changed
+- Slot 4 (2021 CWS opener lost 6-0 to Virginia, then 8-4 to Texas): verified correct.
+
+### Flag for future run
+- Still outstanding: 1-07 s4, 1-08 s4–5, 1-11 s4–5, 1-15 s2/s5, 1-22 s1 (see earlier entries). 1-05 s3 and s5 are vague True/False items to fix when 1-05 comes up.
