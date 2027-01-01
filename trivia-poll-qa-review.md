@@ -2270,3 +2270,37 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2027-01-01 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked polls 1-01 → 1-04 (4) and trivia for 1-04 (5). The 1-01, 1-02 and 1-03 polls are basketball and match `live_games`. The 1-04 date has no game: the men are between Vanderbilt (1-02) and at Auburn (1-06 ET). Issues found: 5, all fixed.
+
+### daily_polls.02c41667 — 2027-01-04 — ✅ applied
+- Before: "How do you like the Vols to close out a tight game?" (generic)
+- After: "After Vanderbilt, the Vols visit Auburn on Tuesday. What's the key to winning there?" — Handling the road crowd / Taking care of the ball / Winning the boards / Getting stops late
+- Why: the poll should tie to the previous or next game. The arena name is kept out so it doesn't give away slot 3.
+
+### trivia_questions.ef4b0103 — 2027-01-04 / slot 2 — ✅ applied
+- Before: Kentucky rivalry "atmosphere", with options "No rivalry exists", "Sparse attendance" and "Only away games matter"
+- After: "Tennessee's biggest SEC basketball rival, Kentucky, plays its home games in which arena?" **Rupp Arena** / Bud Walton Arena / Stegeman Coliseum / Memorial Gymnasium — SEC Knowledge
+- Why: self-eliminating options.
+
+### trivia_questions.0cbd22b5 — 2027-01-04 / slot 3 — ✅ applied
+- Before: Candace Parker 2008 ROY + MVP, with "No Lady Vol has ever won", "Only players from other programs" and "Not applicable" as options
+- After: "The Vols visit Auburn this week. Auburn Arena was renamed in 2022 to honor donors. What is it called now?" Coleman Coliseum / **Neville Arena** / Jordan-Hare Arena / Beard-Eaves Coliseum — SEC Knowledge
+- Why: broken options, and 1-30 slot 3 already asks about Parker's ROY/MVP season. Verified: renamed for Bill and Connie Neville, dedicated March 4, 2022.
+
+### trivia_questions.e1a3de43 — 2027-01-04 / slot 4 — ✅ applied
+- Options widened from 50% and 90% to a tighter set: 63% / 67% / **71%** / 75%. Verified: 278-112 = .713 (Volopedia, Wikipedia).
+
+### trivia_questions.05cd5dc9 — 2027-01-04 / slot 5 — ✅ applied
+- Before: broken True/False on the SEC's 200+ NCAA team titles ("Zero", "Exactly one", "Not applicable")
+- After: "Pat Summitt was supposed to be a graduate assistant in 1974, but the head coach stepped down to pursue a Ph.D. Who was that coach?" Joan Cronan / Nancy Lay / **Margaret Hutson** / Mickie DeMoss — Lady Vols History
+- Why: unverifiable and broken. Verified: Hutson went 60-19 (1971-74) and left to pursue her doctorate (UTSports, ESPN).
+
+### Not changed
+- Slot 1 (Summitt, early-onset Alzheimer's): correct. Note that 2-03 slot 3 is about the Summitt Foundation, a different fact.
+
+### Flag for future run
+- Ray Mears appears on 1-04, 1-23 and 1-25. Consider varying 1-23 or 1-25.
+- Still outstanding: 1-07 s4, 1-08 s4–5, 1-11 s4–5, 1-15 s2/s5, 1-22 s1, 1-05 s3/s5, 1-28 s4 (weak Ellis scoring options).
