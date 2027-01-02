@@ -2270,3 +2270,40 @@ _Note: the Supabase MCP connection timed out on several multi-statement writes t
 ### Not changed
 - Slot 2 (Kellie Harper played under Summitt) is fine. The 12-05 Harper question asks about her coaching career before UT, a different fact.
 - Slot 4 (Crompton's 2009 senior season under OC Jim Chaney) is fine.
+
+## 2027-01-02 — run summary (fixes APPLIED to DB per David's 2026-10-11 standing instruction)
+
+Checked polls 1-02 → 1-05 (4) and trivia for 1-05 (5). Issues found: 8, all fixed. The 1-02 and 1-03 polls match `live_games`.
+
+### daily_polls.02c41667 — 2027-01-04 — ✅ applied
+- Before: "...visit Auburn on Tuesday..." → After: "...visit Auburn on Wednesday..."
+- Why: the game is 2027-01-07 00:00 UTC, which is Wed 1-06 at 7 p.m. ET. I wrote "Tuesday" in the 1-01 run; this corrects it.
+
+### daily_polls.ab50b2b9 — 2027-01-05 — ✅ applied
+- Before: "Who is the best Lady Vols basketball coach after Pat Summitt?" with a non-answer option, "All equally important", and no tie to a game
+- After: "The Vols play at Auburn tomorrow night. What's your prediction?" Vols win big / Vols win a close one / Auburn wins a close one / Auburn wins big
+
+### trivia_questions.6d618699 — 2027-01-05 / slot 1 — ✅ applied
+- Before: Fulmer as the 1998 coach (duplicates 12-31 s2 and 1-13 s1)
+- After: "The Lady Vols visit Texas on Thursday. What is Texas's athletic nickname?" Aggies / **Longhorns** / Mustangs / Red Raiders — SEC Knowledge
+
+### trivia_questions.3b3cda0d — 2027-01-05 / slot 2 — ✅ applied
+- Before: "Parker won during the 2006-07 season. In what calendar year...?" (the question gave away the answer, 2007)
+- After: "Who is Tennessee men's basketball's all-time leading scorer?" Chris Lofton / Dale Ellis / **Allan Houston** / Bernard King — verified 2,801 points (UTSports, Volopedia)
+
+### trivia_questions.59666842 — 2027-01-05 / slot 3 — ✅ applied
+- Before: broken True/False on the media-rights motive for realignment ("Not applicable", "...alone" options)
+- After: "The Lady Vols won the 2007 national championship 59-46 in Cleveland over which team?" **Rutgers** / LSU / North Carolina / Stanford — verified April 3, 2007, Quicken Loans Arena
+
+### trivia_questions.e7aa2c64 — 2027-01-05 / slot 4 — ✅ applied
+- Before: Parker as broadcaster, with "Not applicable", "No Lady Vol alumna has ever worked in broadcasting" and "Only men do color commentary" as options
+- After: "Which Lady Vols great became a TNT studio analyst on NBA coverage while still playing in the WNBA?" Chamique Holdsclaw / **Candace Parker** / Tamika Catchings / Shekinna Stricklen — verified Turner hire, Oct 2018, while with the Sparks
+
+### trivia_questions.916855e9 — 2027-01-05 / slot 5 — ✅ applied
+- Before: True/False on Thompson-Boling hosting NCAA games ("Not permitted by NCAA rules", "Only football...")
+- After: "Before Allan Houston, who held Tennessee's men's career scoring record at 2,249 points?" **Ernie Grunfeld** / Bernard King / Dale Ellis / Reggie Johnson — verified (UTSports)
+- Why: broken options, and Thompson-Boling is heavily covered (1-04 run, 1-15, 2-01).
+
+### Flag for future run
+- The 1-06 poll should reference the Auburn game (Wed 7 p.m. ET). The 1-07 and 1-08 polls should reference the Lady Vols at Texas (Thu 1-07, 7 p.m. ET).
+- Still outstanding: 1-07 s4, 1-08 s4–5, 1-11 s4–5, 1-15 s2/s5, 1-22 s1, 1-28 s4.
